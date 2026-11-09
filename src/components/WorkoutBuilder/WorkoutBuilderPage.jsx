@@ -15,13 +15,31 @@ const calculateEstimatedDuration = (sets) => {
   }, 0) / 60;
 };
 
-function WorkoutBuilderPage({ workouts, exercises, addWorkout }) {
+function WorkoutBuilderPage({ workouts, exercises, createWorkout, deleteWorkout }) {
   const sortedExercises = sortObjectsByName(exercises);
   const sortedWorkouts = sortObjectsByName(workouts);
   const [workout, setWorkout] = React.useState(sortedWorkouts[0] ?? undefined);
 
+  function saveWorkout() {
+    createWorkout({
+      ...workout,
+      duration: calculateEstimatedDuration(workout.sets)
+    });
+  }
+
   function exportWorkouts() {
     exportAsJsonFile(workouts, 'workouts.json');
+  }
+
+  function deleteWorkoutCallBack() {
+    deleteWorkout(workout.name);
+    setWorkout({ name: '', emphasis: '', sets: [] });
+  }
+
+  function removeSet(index) {
+    const newSets = [...workout.sets];
+    newSets.splice(index, 1);
+    setWorkout({ ...workout, sets: newSets });
   }
 
   return (
@@ -37,7 +55,7 @@ function WorkoutBuilderPage({ workouts, exercises, addWorkout }) {
           {
             text: 'Save',
             isPrimary: true,
-            onClick: () => addWorkout(workout),
+            onClick: saveWorkout,
           },
           {
             text: 'Export All',
@@ -59,6 +77,9 @@ function WorkoutBuilderPage({ workouts, exercises, addWorkout }) {
           <div className="workout-builder-card">
             <div className="workout-builder-section-heading">
               <h2>Workout details</h2>
+              <button type="button" className="workout-builder-button" onClick={deleteWorkoutCallBack}>
+                Delete
+              </button>
             </div>
 
             <div className="workout-builder-field-group">
@@ -113,7 +134,7 @@ function WorkoutBuilderPage({ workouts, exercises, addWorkout }) {
                 <article className="workout-builder-exercise-item" key={index}>
                   <div className="workout-builder-exercise-item__header">
                     <h3>Set {index + 1}</h3>
-                    <button type="button" className="workout-builder-link">
+                    <button type="button" className="workout-builder-link" onClick={() => removeSet(index)}>
                       Remove
                     </button>
                   </div>
@@ -155,7 +176,7 @@ function WorkoutBuilderPage({ workouts, exercises, addWorkout }) {
                           <span>Name:</span>
                           <select className="workout-builder-select" value={exercise.name} onChange={(e) => {
                             const newSets = [...workout.sets];
-                            newSets[index].exercises[i] = e.target.value;
+                            newSets[index].exercises[i].name = e.target.value;
                             setWorkout({ ...workout, sets: newSets });
                           }}>
                             <option value="Select exercise" disabled>Select exercise</option>

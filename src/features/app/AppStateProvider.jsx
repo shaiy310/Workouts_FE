@@ -9,7 +9,7 @@ const AppStateContext = React.createContext(null);
 
 export function AppStateProvider({ children }) {
   const [exercises, setExercises] = React.useState();
-  const { workouts, setWorkouts, addWorkout } = useWorkouts();
+  const { workouts, setWorkouts, createWorkout, deleteWorkout } = useWorkouts();
   const { events, setEvents, recordWorkout } = useWorkoutEvents();
   const { weights, recordWeightChange } = useWeightTracking({ setEvents });
 
@@ -40,11 +40,12 @@ export function AppStateProvider({ children }) {
       workouts,
       events,
       weights,
-      addWorkout,
+      createWorkout,
+      deleteWorkout,
       recordWorkout,
       recordWeightChange,
     }),
-    [exercises, workouts, events, weights, addWorkout, recordWorkout, recordWeightChange]
+    [exercises, workouts, events, weights, createWorkout, deleteWorkout, recordWorkout, recordWeightChange]
   );
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>;

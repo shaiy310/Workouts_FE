@@ -4,11 +4,11 @@ import WorkoutBuilderPage from '../../components/WorkoutBuilder/WorkoutBuilderPa
 import { useAppState } from '../app/AppStateProvider';
 
 export function WorkoutBuilderFeature() {
-  const { exercises, workouts, addWorkout } = useAppState();
+  const { exercises, workouts, createWorkout, deleteWorkout } = useAppState();
 
   if (!exercises) {
     return <p>Loading...</p>;
   }
 
-  return <WorkoutBuilderPage workouts={workouts} exercises={exercises} addWorkout={addWorkout} />;
+  return <WorkoutBuilderPage workouts={workouts} exercises={exercises} createWorkout={createWorkout} deleteWorkout={deleteWorkout} />;
 }

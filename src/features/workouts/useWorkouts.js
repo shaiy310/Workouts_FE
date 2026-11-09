@@ -25,11 +25,19 @@ export function useWorkouts(storageKey = 'workout-planner-workouts', initialValu
     }
   }, [workouts, storageKey]);
 
-  const addWorkout = React.useCallback((workout) => {
+  const createWorkout = React.useCallback((workout) => {
     setWorkouts((currentWorkouts) => {
       return {...currentWorkouts, [workout.name] : workout};
     });
   }, []);
 
-  return { workouts, setWorkouts, addWorkout };
+  const deleteWorkout = React.useCallback((workoutName) => {
+    setWorkouts((currentWorkouts) => {
+      const newWorkouts = {...currentWorkouts};
+      delete newWorkouts[workoutName];
+      return newWorkouts;
+    });
+  }, []);
+
+  return { workouts, setWorkouts, createWorkout, deleteWorkout};
 }

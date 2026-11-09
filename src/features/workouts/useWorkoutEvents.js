@@ -42,7 +42,7 @@ export function useWorkoutEvents(storageKey = 'workout-planner-events', initialV
           type: 'workout',
           date: today,
           workoutDay: day,
-          workoutTitle: workout.title || `Day ${day} workout`,
+          workoutTitle: workout.name || `Day ${day} workout`,
         },
       ];
     });
