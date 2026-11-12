@@ -1,5 +1,5 @@
 import React from 'react';
-import { sortObjectsByName, getExerciseImages } from '/src/utils';
+import { sortObjectsByName, getExerciseImage } from '/src/utils';
 import ObjectDirectoryList from '../Shared/ObjectDirectoryList';
 import './ExerciseLibraryPage.css';
 import { exportAsJsonFile } from '../../utils';
@@ -11,7 +11,7 @@ function ExerciseLibraryPage({ exercises, weights, events }) {
     const [isWeightHistoryOpen, setIsWeightHistoryOpen] = React.useState(false);
     const selectedExercise = sortedExercises.find((exercise) => exercise.name === selectedExerciseName);
     const currentWeight = weights[selectedExerciseName] ?? selectedExercise?.weight;
-    const images = selectedExercise ? getExerciseImages(exercises, selectedExercise.name) : [];
+    const images = selectedExercise ? getExerciseImage(exercises, selectedExercise.name) : [];
     const weightHistory = events
         .filter((event) => event.type === 'weight' && event.exerciseName === selectedExerciseName)
         .sort((first, second) => second.date.localeCompare(first.date) || second.id.localeCompare(first.id));

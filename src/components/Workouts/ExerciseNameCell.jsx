@@ -2,19 +2,17 @@ import React from 'react';
 
 import './ExerciseNameCell.css';
 
-import { getExerciseImages } from '/src/utils';
+import { getExerciseImage } from '/src/utils';
 
 function ExerciseNameCell({ exercises, exerciseName }) {
-    const exerciseImages = getExerciseImages(exercises, exerciseName);
+    const exerciseImage = getExerciseImage(exercises, exerciseName);
 
     return (
         <td className="exercise-name-cell">
             <span className="exercise-name">{exerciseName}</span>
-            {exerciseImages.length > 0 && (
+            {exerciseImage && (
                 <div className="exercise-image-tooltip">
-                    {exerciseImages.map((src, i) => (
-                        <img key={i} src={src} alt={`${exerciseName} reference ${i + 1}`} />
-                    ))}
+                    <img src={exerciseImage} alt={exerciseName} />
                 </div>
             )}
         </td>
