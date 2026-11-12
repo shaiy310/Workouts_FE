@@ -2,7 +2,7 @@ import React from 'react';
 
 import './EndSetRow.css';
 
-function EndSetRow({ setNumTotal,restTime, rowColor }) {
+function EndSetRow({ setNumTotal, restTime, rowColor }) {
     const [setNum, setSetNum] = React.useState(setNumTotal || 3);
     const [rest, setRest] = React.useState(Number(restTime) || 60);
     const timerId = React.useRef(null);
@@ -15,17 +15,17 @@ function EndSetRow({ setNumTotal,restTime, rowColor }) {
             }
         };
     }, []);
-    
+
     function handleStartRest() {
-        if (timerId.current) return;
+        if (timerId.current || setNum <= 0) return;
 
         let remaining = rest;
         setSetNum((prevSetNum) => prevSetNum > 0 ? prevSetNum - 1 : setNumTotal);
-        
+
         timerId.current = setInterval(function () {
             remaining -= 1;
             setRest(remaining);
-            
+
             if (remaining <= 0) {
                 clearInterval(timerId.current);
                 timerId.current = null;
@@ -38,7 +38,7 @@ function EndSetRow({ setNumTotal,restTime, rowColor }) {
     return (
         <tr className="rest-row" style={{ backgroundColor: rowColor }}>
             <td colSpan={5} className="rest-cell">
-                {rest > 0 && <button className="rest-timer-btn" type="button" onClick={handleStartRest}>
+                {rest > 0 && <button className="rest-timer-btn" type="button" disabled={setNum <= 0} onClick={handleStartRest}>
                     {rest} seconds
                 </button>}
                 <span className="set-num-value">{setNum} sets remaining </span>

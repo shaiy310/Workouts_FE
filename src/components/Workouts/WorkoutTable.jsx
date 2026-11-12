@@ -19,13 +19,13 @@ function WorkoutTable({ exercises, day, workout, weights, onWeightChange }) {
     }
 
     return (
-        <table>
+        <table className='workoutTable'>
             <thead>
                 <tr>
                     <th style={{ width: '5%' }}>Order</th>
-                    <th style={{ width: '27%' }}>Exercise Name</th>
-                    <th style={{ width: '11%' }}>Equipment</th>
-                    <th style={{ width: '17%' }}>Sets & Reps</th>
+                    <th style={{ width: '30%' }}>Exercise Name</th>
+                    <th style={{ width: '15%' }}>Equipment</th>
+                    <th style={{ width: '10%' }}>Reps</th>
                     <th style={{ width: '25%' }}>Weight (Kg)</th>
                 </tr>
             </thead>
@@ -45,7 +45,7 @@ function WorkoutTable({ exercises, day, workout, weights, onWeightChange }) {
                                 <td className="order-col">{index + 1}-{i + 1}</td>
                                 <ExerciseNameCell exercises={exercises} exerciseName={exerciseName} />
                                 <td>{equipment}</td>
-                                <td>Sets: {setGroup.num}, Reps: {reps}</td>
+                                <td>Reps: {reps}</td>
 
                                 <ExerciseWeightCell
                                     exerciseName={exerciseName}

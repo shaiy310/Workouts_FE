@@ -3,13 +3,13 @@ import React from 'react';
 import { useWorkoutEvents } from '../workouts/useWorkoutEvents';
 import { useWorkouts } from '../workouts/useWorkouts';
 import { useWeightTracking } from '../weights/useWeightTracking';
-import { exercises as tempExercises, workouts as tempWorkouts } from '../../tempDB';
+import { tempExercises } from '../../tempDB';
 
 const AppStateContext = React.createContext(null);
 
 export function AppStateProvider({ children }) {
   const [exercises, setExercises] = React.useState();
-  const { workouts, setWorkouts, createWorkout, deleteWorkout } = useWorkouts();
+  const { workouts, createWorkout, deleteWorkout } = useWorkouts();
   const { events, setEvents, recordWorkout } = useWorkoutEvents();
   const { weights, recordWeightChange } = useWeightTracking({ setEvents });
 

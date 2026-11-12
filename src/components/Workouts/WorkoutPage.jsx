@@ -45,9 +45,9 @@ function WorkoutPage({ exercises, workouts, workoutByday, weights, events, onWor
             <div className="meta-info">
                 <strong>Duration:</strong> ~{workout.duration} Minutes &nbsp;|&nbsp; <strong>Emphasis:</strong> {workout.emphasis}
             </div>
-            <div className="notes">
-                {workout.notes && <span>{workout.notes}</span>}
-            </div>
+            {workout.notes && <div className="notes">
+                <span>{workout.notes}</span>
+            </div>}
             <WorkoutTable
                 exercises={exercises}
                 day={day}

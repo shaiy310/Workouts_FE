@@ -1,58 +1,51 @@
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 8px;
-    margin-bottom: 24px;
-    font-size: 13.5px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+.workoutTable {
+  width: 80%;
+  border-collapse: collapse;
+  margin: 10px;
+  font-size: 13.5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
-th {
-    background-color: var(--accent-color);
-    color: #ffffff;
-    font-weight: 600;
-    text-align: left;
-    padding: 10px 12px;
-    border: 1px solid var(--accent-color);
+.workoutTable th {
+  padding: 10px 12px;
+  border: 1px solid var(--accent-color);
+  text-align: center;
+  background-color: var(--accent-color);
+  color: #ffffff;
+  font-weight: 600;
 }
 
-td {
-    padding: 10px 12px;
-    border: 1px solid var(--border-color);
-    vertical-align: top;
-}
-
-tr:nth-child(even) {
-    background-color: var(--bg-light);
+.workoutTable td {
+  padding: 10px 12px;
+  border: 1px solid var(--border-color);
+  text-align: center;
+  vertical-align: text-bottom;
 }
 
 .highlight-day {
-    font-weight: bold;
-    color: var(--primary-color);
-    white-space: nowrap;
+  font-weight: bold;
+  color: var(--primary-color);
+  white-space: nowrap;
 }
 
 .order-col {
-    font-weight: bold;
-    text-align: center;
-    color: var(--primary-color);
+  font-weight: bold;
 }
 
-table th:nth-child(4),
-table th:nth-child(5),
-table th:nth-child(6),
-table td:nth-child(4),
-table td:nth-child(5),
-table td:nth-child(6) {
-    text-align: center;
+.workoutTable th:nth-child(2),
+.workoutTable th:nth-child(3),
+.workoutTable td:nth-child(2),
+.workoutTable td:nth-child(3) {
+  text-align: left;
 }
 
 @media (max-width: 600px) {
-    table {
-        font-size: 12px;
-    }
+  .workoutTable {
+    font-size: 12px;
+  }
 
-    th, td {
-        padding: 6px 8px;
-    }
+  .workoutTable th,
+  .workoutTable td {
+    padding: 6px 8px;
+  }
 }
