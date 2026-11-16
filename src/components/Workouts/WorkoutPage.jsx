@@ -26,7 +26,7 @@ function WorkoutPage({ exercises, workouts, workoutByday, weights, events, onWor
             />
 
             <div className="tabs" role="tablist" aria-label="Workout days">
-                {[1, 2, 3, 4, 5].map((dayTab) => {
+                {Object.keys(workoutByday).map((dayTab) => {
                     return (
                         <button type="button"
                             key={`day${dayTab}`}

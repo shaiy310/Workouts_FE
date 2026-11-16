@@ -1,6 +1,6 @@
 import React from "react";
 
-import "./WorkoutBuilderPage.css";
+import styles from "./WorkoutBuilderPage.module.css";
 
 import { sortObjectsByName } from "/src/utils";
 import { Options } from "../Shared/Options";
@@ -9,10 +9,12 @@ import { exportAsJsonFile } from "../../utils";
 import PageHeader from "../Shared/PageHeader";
 
 const calculateEstimatedDuration = (sets) => {
-  return sets.reduce((acc, set) => {
+  let duration = sets.reduce((acc, set) => {
     const setDuration = (90 * set.exercises.length + set.rest) * set.num;
     return acc + setDuration;
   }, 0) / 60;
+
+  return Math.round(duration);
 };
 
 function WorkoutBuilderPage({ workouts, exercises, createWorkout, deleteWorkout }) {
@@ -43,7 +45,7 @@ function WorkoutBuilderPage({ workouts, exercises, createWorkout, deleteWorkout 
   }
 
   return (
-    <section className="workout-builder-page">
+    <section className={styles.page}>
       <PageHeader
         title="Workout Library"
         eyebrow="Workout Builder"
@@ -64,7 +66,7 @@ function WorkoutBuilderPage({ workouts, exercises, createWorkout, deleteWorkout 
         ]}
       />
 
-      <section className="workout-builder-layout">
+      <section className={styles.layout}>
         <ObjectDirectoryList
           objects={sortedWorkouts}
           selectedObjectName={workout.name}
@@ -73,17 +75,17 @@ function WorkoutBuilderPage({ workouts, exercises, createWorkout, deleteWorkout 
           onSelect={(name) => setWorkout(workouts[name])}
         />
 
-        <section className="workout-builder-content">
-          <div className="workout-builder-card">
-            <div className="workout-builder-section-heading">
+        <section className={styles.content}>
+          <div className={styles.card}>
+            <div className={styles.cardHeader}>
               <h2>Workout details</h2>
-              <button type="button" className="workout-builder-button" onClick={deleteWorkoutCallBack}>
+              <button type="button" className={styles.button} onClick={deleteWorkoutCallBack}>
                 Delete
               </button>
             </div>
 
-            <div className="workout-builder-field-group">
-              <label className="workout-builder-field">
+            <div className={styles.cardFieldGroup}>
+              <label className={styles.cardField}>
                 <span>Workout name</span>
                 <input
                   type="text"
@@ -95,7 +97,7 @@ function WorkoutBuilderPage({ workouts, exercises, createWorkout, deleteWorkout 
                 />
               </label>
 
-              <label className="workout-builder-field">
+              <label className={styles.cardField}>
                 <span>Workout emphasis</span>
                 <input
                   type="text"
@@ -109,12 +111,12 @@ function WorkoutBuilderPage({ workouts, exercises, createWorkout, deleteWorkout 
             </div>
           </div>
 
-          <div className="workout-builder-card">
-            <div className="workout-builder-section-heading">
+          <div className={styles.card}>
+            <div className={styles.cardHeader}>
               <h2>Sets</h2>
               <button
                 type="button"
-                className="workout-builder-button workout-builder-button--secondary"
+                className={styles.button + " " + styles.buttonSecondary}
                 onClick={() =>
                   setWorkout({
                     ...workout,
@@ -129,19 +131,19 @@ function WorkoutBuilderPage({ workouts, exercises, createWorkout, deleteWorkout 
               </button>
             </div>
 
-            <div className="workout-builder-exercise-list">
+            <div className={styles.setList}>
               {workout.sets.map((set, index) => (
-                <article className="workout-builder-exercise-item" key={index}>
-                  <div className="workout-builder-exercise-item__header">
+                <article className={styles.setItem} key={index}>
+                  <div className={styles.setItemHeader}>
                     <h3>Set {index + 1}</h3>
-                    <button type="button" className="workout-builder-link" onClick={() => removeSet(index)}>
+                    <button type="button" className={styles.button + " " + styles.buttonSecondary} onClick={() => removeSet(index)}>
                       Remove
                     </button>
                   </div>
 
-                  <div className="workout-builder-exercise-item__body">
-                    <div className="workout-builder-field-group">
-                      <label className="workout-builder-field">
+                  <div className={styles.setItemBody}>
+                    <div className={styles.cardFieldGroup}>
+                      <label className={styles.cardField}>
                         <span>Set Repeats</span>
                         <input
                           type="text"
@@ -154,7 +156,7 @@ function WorkoutBuilderPage({ workouts, exercises, createWorkout, deleteWorkout 
                         />
                       </label>
 
-                      <label className="workout-builder-field">
+                      <label className={styles.cardField}>
                         <span>Rest</span>
                         <input
                           type="text"
@@ -166,51 +168,51 @@ function WorkoutBuilderPage({ workouts, exercises, createWorkout, deleteWorkout 
                           }}
                         />
                       </label>
-
-
                     </div>
-                    <label className="workout-builder-field">
-                      <span>Exercises</span>
-                      {set.exercises.map((exercise, i) => (
-                        <div className="workout-builder-set-exercise-field-group" key={i}>
-                          <span>Name:</span>
-                          <select className="workout-builder-select" value={exercise.name} onChange={(e) => {
-                            const newSets = [...workout.sets];
-                            newSets[index].exercises[i].name = e.target.value;
-                            setWorkout({ ...workout, sets: newSets });
-                          }}>
-                            <option value="Select exercise" disabled>Select exercise</option>
-                            <Options options={Object.values(sortedExercises)} />
-                          </select>
-                          <span>reps:</span>
-                          <input type="text"
-                            value={exercise.reps}
-                            onChange={(e) => {
+
+                    <div className={styles.cardFieldGroup}>
+                      <label className={styles.cardField}>
+                        <span>Exercises</span>
+                        {set.exercises.map((exercise, i) => (
+                          <div className={styles.exerciseField} key={i}>
+                            <span>Name:</span>
+                            <select className={styles.exerciseSelect} value={exercise.name} onChange={(e) => {
                               const newSets = [...workout.sets];
-                              newSets[index].exercises[i].reps = parseInt(e.target.value) || 12;
+                              newSets[index].exercises[i].name = e.target.value;
                               setWorkout({ ...workout, sets: newSets });
-                            }}
-                          />
-                          <button type="button" className="workout-builder-button workout-builder-button--secondary" onClick={() => {
-                            const newSets = [...workout.sets];
-                            newSets[index].exercises.splice(i, 1);
-                            setWorkout({ ...workout, sets: newSets });
-                          }}>
-                            X
-                          </button>
-                        </div>
-                      ))}
-                      <select className="workout-builder-select" value="Select exercise" onChange={(e) => {
-                        console.log('select', e.target.value);
-                        const newSets = [...workout.sets];
-                        newSets[index].exercises.push({ name: e.target.value, reps: 12 });
-                        e.target.value = 'Select exercise';
-                        setWorkout({ ...workout, sets: newSets });
-                      }}>
-                        <option value="Select exercise" disabled>Select exercise</option>
-                        <Options options={Object.values(sortedExercises)} />
-                      </select>
-                    </label>
+                            }}>
+                              <option value="Select exercise" disabled>Select exercise</option>
+                              <Options options={Object.values(sortedExercises)} />
+                            </select>
+                            <span>reps:</span>
+                            <input type="text"
+                              value={exercise.reps}
+                              onChange={(e) => {
+                                const newSets = [...workout.sets];
+                                newSets[index].exercises[i].reps = parseInt(e.target.value) || 12;
+                                setWorkout({ ...workout, sets: newSets });
+                              }}
+                            />
+                            <button type="button" className={styles.button + " " + styles.buttonSecondary} onClick={() => {
+                              const newSets = [...workout.sets];
+                              newSets[index].exercises.splice(i, 1);
+                              setWorkout({ ...workout, sets: newSets });
+                            }}>
+                              X
+                            </button>
+                          </div>
+                        ))}
+                        <select className={styles.exerciseSelect} value="Select exercise" onChange={(e) => {
+                          const newSets = [...workout.sets];
+                          newSets[index].exercises.push({ name: e.target.value, reps: 12 });
+                          e.target.value = 'Select exercise';
+                          setWorkout({ ...workout, sets: newSets });
+                        }}>
+                          <option value="Select exercise" disabled>Select exercise</option>
+                          <Options options={Object.values(sortedExercises)} />
+                        </select>
+                      </label>
+                    </div>
                   </div>
                 </article>
               ))}
@@ -218,21 +220,21 @@ function WorkoutBuilderPage({ workouts, exercises, createWorkout, deleteWorkout 
           </div>
         </section>
 
-        <aside className="workout-builder-summary">
-          <div className="workout-builder-card">
+        <aside className={styles.summary}>
+          <div className={styles.card}>
             <h2>Summary</h2>
 
-            <div className="workout-builder-summary__row">
+            <div className={styles.summaryRow}>
               <span>Exercises</span>
               <strong>{workout.sets.reduce((acc, set) => acc + set.exercises.length, 0)}</strong>
             </div>
 
-            <div className="workout-builder-summary__row">
+            <div className={styles.summaryRow}>
               <span>Sets</span>
               <strong>{workout.sets.length}</strong>
             </div>
 
-            <div className="workout-builder-summary__row">
+            <div className={styles.summaryRow}>
               <span>Estimated duration</span>
               <strong>{calculateEstimatedDuration(workout.sets)} min</strong>
             </div>
