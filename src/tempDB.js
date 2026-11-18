@@ -8,8 +8,9 @@ export const workoutByday = {
     // 5: "Arms Hypertrophy & Chest Touch-up",
     1: "Instagram day 1",
     2: "Instagram day 2",
-    3: "Instagram day 3",
+    3: "Instagram day 32",
     5: "Instagram day 5",
+    7: "Dan & Nadav",
 };
 
 export const tempWorkouts = {
@@ -548,6 +549,12 @@ export const tempExercises = {
         weight: 9.75,
         imagePath: "/Imgs/Dumbbell Floor Press.gif",
     },
+    "Dumbbell Forward Walking Lunge": {
+        name: "Dumbbell Forward Walking Lunge",
+        equipment: "DUMBBELL",
+        weight: 5,
+        imagePath: "/Imgs/Dumbbell Forward Walking Lunge.gif",
+    },
     "Dumbbell Hammer Curls": {
         name: "Dumbbell Hammer Curls",
         equipment: "DUMBBELL",
@@ -617,6 +624,8 @@ export const tempExercises = {
         name: "Heel-Elevated Goblet Squats",
         equipment: "DUMBBELL",
         weight: 6,
+        imagePath:
+            "https://fitnessprogramer.com/wp-content/uploads/2025/07/Heel-Elevated-Goblet-Squat.gif",
     },
     "Lying Bench Reverse Crunches": {
         name: "Lying Bench Reverse Crunches",
@@ -646,7 +655,8 @@ export const tempExercises = {
         name: "Reverse Nordic Curl",
         equipment: "BODYWEIGHT",
         weight: 0,
-        imagePath: "/Imgs/Reverse Nordic Curl.gif",
+        imagePath:
+            "https://fitnessprogramer.com/wp-content/uploads/2023/02/Bodyweight-Kneeling-Sissy-Squat.gif",
     },
     "Seated Dumbbell Bicep Curls": {
         name: "Seated Dumbbell Bicep Curls",

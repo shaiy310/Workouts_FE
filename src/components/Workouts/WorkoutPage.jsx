@@ -1,20 +1,27 @@
-import React from 'react';
+import React from "react";
 
-import './WorkoutPage.css';
+import "./WorkoutPage.css";
 
-import WorkoutTable from './WorkoutTable';
+import WorkoutTable from "./WorkoutTable";
 
-import { getLocalDateKey } from '/src/utils';
-import PageHeader from '../Shared/PageHeader';
+import { getLocalDateKey } from "/src/utils";
+import PageHeader from "../Shared/PageHeader";
 
-
-function WorkoutPage({ exercises, workouts, workoutByday, weights, events, onWorkoutComplete, onWeightChange }) {
+function WorkoutPage({
+    exercises,
+    workouts,
+    workoutByday,
+    weights,
+    events,
+    onWorkoutComplete,
+    onWeightChange,
+}) {
     const [day, setCurrentDay] = React.useState(new Date().getDay() + 1 || 1);
 
     const workout = (workouts && workouts[workoutByday[day]]) || {};
     const today = getLocalDateKey();
     const workoutAlreadyLogged = events.some(
-        (event) => event.type === 'workout' && event.date === today && event.workoutDay === day
+        (event) => event.type === "workout" && event.date === today && event.workoutDay === day,
     );
 
     return (
@@ -27,10 +34,12 @@ function WorkoutPage({ exercises, workouts, workoutByday, weights, events, onWor
 
             <div className="tabs" role="tablist" aria-label="Workout days">
                 {Object.keys(workoutByday).map((dayTab) => {
+                    dayTab = Number(dayTab);
                     return (
-                        <button type="button"
+                        <button
+                            type="button"
                             key={`day${dayTab}`}
-                            className={`tab-btn${dayTab === day ? ' active' : ''}`}
+                            className={`tab-btn${dayTab === day ? " active" : ""}`}
                             role="tab"
                             aria-selected={dayTab === day}
                             onClick={() => setCurrentDay(dayTab)}
@@ -41,13 +50,18 @@ function WorkoutPage({ exercises, workouts, workoutByday, weights, events, onWor
                 })}
             </div>
 
-            <h4>Day {day}: {workout.name}</h4>
+            <h4>
+                Day {day}: {workout.name}
+            </h4>
             <div className="meta-info">
-                <strong>Duration:</strong> ~{workout.duration} Minutes &nbsp;|&nbsp; <strong>Emphasis:</strong> {workout.emphasis}
+                <strong>Duration:</strong> ~{workout.duration} Minutes &nbsp;|&nbsp;{" "}
+                <strong>Emphasis:</strong> {workout.emphasis}
             </div>
-            {workout.notes && <div className="notes">
-                <span>{workout.notes}</span>
-            </div>}
+            {workout.notes && (
+                <div className="notes">
+                    <span>{workout.notes}</span>
+                </div>
+            )}
             <WorkoutTable
                 exercises={exercises}
                 day={day}
@@ -62,10 +76,9 @@ function WorkoutPage({ exercises, workouts, workoutByday, weights, events, onWor
                     disabled={workoutAlreadyLogged}
                     onClick={() => onWorkoutComplete(day, workout)}
                 >
-                    {workoutAlreadyLogged ? 'Workout logged today' : 'Log workout as completed'}
+                    {workoutAlreadyLogged ? "Workout logged today" : "Log workout as completed"}
                 </button>
             )}
-
         </section>
     );
 }
