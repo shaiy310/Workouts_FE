@@ -1,0 +1,14 @@
+.loginForm {
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  gap: 1.5rem;
+  background-color: aliceblue;
+  padding: 1rem;
+  width: 50%;
+}
+
+.loginFormGroup {
+  display: flex;
+  gap: 0.5rem;
+}

@@ -1,10 +1,17 @@
-import React from 'react';
+import React from "react";
 
-import LoginPage from '../../components/Login/LoginPage';
-import { useAuth } from './useAuth';
+import LoginPage from "../../components/Auth/LoginPage";
+import { useAuth } from "./AuthProvider";
+import Signup from "../../components/Auth/Signup";
 
-export function AuthFeature() {
-  const { login } = useAuth();
+export function AuthFeature({ form }) {
+    const { login } = useAuth();
 
-  return <LoginPage onLogin={login} />;
+    if (form === "signup") {
+        return <Signup />;
+    } else if (form === "login") {
+        return <LoginPage login={login} />;
+    } else {
+        return "";
+    }
 }

@@ -74,6 +74,11 @@
   margin-bottom: 10px;
 }
 
+.sidebar-header a {
+  text-decoration: none;
+  color: inherit;
+}
+
 .sidebar-header h1 {
   margin: 2px 0 0;
   border: 0;
