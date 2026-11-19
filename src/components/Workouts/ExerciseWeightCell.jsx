@@ -24,7 +24,7 @@ function ExerciseWeightCell({ exerciseName, equipment, index, i, weight, onWeigh
 
         const newVal = opts[newIdx];
         if (newVal !== weight) {
-            onWeightChange(exerciseName, weight, newVal);
+            Promise.resolve(onWeightChange(exerciseName, weight, newVal)).catch(() => {});
         }
     }
 

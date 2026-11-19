@@ -1,20 +1,28 @@
 import React from "react";
+import { loginUser } from "../../services/api";
+import { useNavigate } from "react-router-dom";
 
 const AuthContext = React.createContext(null);
 
 export function AuthProvider({ children }) {
+    const navigate = useNavigate();
     const [auth, setAuth] = React.useState();
 
-    const login = React.useCallback((username, jwt) => {
-        setAuth({ username, jwt });
-        return true;
+    const doLogin = React.useCallback(async (username, password) => {
+        const res = await loginUser(username, password);
+        const cred = { username, jwt: res.data.jwt };
+
+        localStorage.setItem("auth", cred);
+        setAuth(cred);
+
+        navigate("/", { replace: true });
     }, []);
 
     const logout = React.useCallback(() => {
         setAuth(null);
     }, []);
 
-    const value = { auth, login, logout };
+    const value = { auth, login: doLogin, logout };
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

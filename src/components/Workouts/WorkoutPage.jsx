@@ -74,7 +74,7 @@ function WorkoutPage({
                     type="button"
                     className="complete-workout-btn"
                     disabled={workoutAlreadyLogged}
-                    onClick={() => onWorkoutComplete(day, workout)}
+                    onClick={() => onWorkoutComplete(day, workout).catch(() => {})}
                 >
                     {workoutAlreadyLogged ? "Workout logged today" : "Log workout as completed"}
                 </button>

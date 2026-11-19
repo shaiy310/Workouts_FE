@@ -1,8 +1,6 @@
 import React from "react";
 
 import styles from "./LoginPage.module.css";
-import { useAuth } from "../../features/auth/AuthProvider";
-import { loginUser } from "../../services/api";
 
 function LoginPage({ login }) {
     const userInput = React.useRef();
@@ -10,7 +8,7 @@ function LoginPage({ login }) {
     const [username, setUsername] = React.useState("");
     const [password, setPassword] = React.useState("");
     const [errorMessage, setErrorMessage] = React.useState("");
-    const [success, setSuccess] = React.useState(false);
+    const [isSubmitting, setIsSubmitting] = React.useState(false);
 
     React.useEffect(() => {
         userInput.current.focus();
@@ -18,14 +16,11 @@ function LoginPage({ login }) {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setErrorMessage(null);
+        setIsSubmitting(true);
 
         try {
-            const res = await loginUser(username, password);
-            login(username, res.data.jwt);
-
-            setSuccess(true);
-            setUsername("");
-            setPassword("");
+            await login(username, password);
         } catch (err) {
             if (!err.response) {
                 setErrorMessage("No Server Response.");
@@ -36,16 +31,18 @@ function LoginPage({ login }) {
                 setErrorMessage("Login failed, try again later.");
             }
             errRef.current.focus();
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
     return (
         <section className="loginPage">
-            <h2>Login</h2>
-            <p ref={errRef} className={errorMessage ? styles.errmsg : styles.offscreen}>
-                {errorMessage}
-            </p>
             <form className={styles.loginForm} onSubmit={handleSubmit}>
+                <h2>Login</h2>
+                <p ref={errRef} className={errorMessage ? styles.errmsg : styles.offscreen}>
+                    {errorMessage}
+                </p>
                 <div className={styles.loginFormGroup}>
                     <label htmlFor="username">Username:</label>
                     <input
@@ -65,9 +62,7 @@ function LoginPage({ login }) {
                         onChange={(e) => setPassword(e.target.value)}
                     />
                 </div>
-                <button type="submit" onClick={onLogin}>
-                    Login
-                </button>
+                <button type="submit">{isSubmitting ? "Signing in..." : "Sign In"}</button>
             </form>
         </section>
     );
