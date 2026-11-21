@@ -1,0 +1,31 @@
+import styles from "./WorkoutBuilder.module.css";
+import { calculateEstimatedDuration } from "./workoutBuilderUtils";
+
+function WorkoutSummary({ workout }) {
+    const exerciseCount = workout.sets.reduce((count, set) => count + set.exercises.length, 0);
+
+    return (
+        <aside className={styles.summary}>
+            <div className={styles.card}>
+                <h2>Summary</h2>
+
+                <div className={styles.summaryRow}>
+                    <span>Exercises</span>
+                    <strong>{exerciseCount}</strong>
+                </div>
+
+                <div className={styles.summaryRow}>
+                    <span>Sets</span>
+                    <strong>{workout.sets.length}</strong>
+                </div>
+
+                <div className={styles.summaryRow}>
+                    <span>Estimated duration</span>
+                    <strong>{workout.duration ?? calculateEstimatedDuration(workout.sets)} min</strong>
+                </div>
+            </div>
+        </aside>
+    );
+}
+
+export default WorkoutSummary;
