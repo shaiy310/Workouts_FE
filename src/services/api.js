@@ -22,10 +22,10 @@ export const createWorkout = (workout, jwt) =>
 export const updateWorkout = (workoutId, workout, jwt) =>
     axios.put(`/api/workouts/${encodeURIComponent(workoutId)}`, workout, authConfig(jwt));
 
-export const createEvent = (event, jwt) => axios.post("/api/event", event, authConfig(jwt));
+export const createEvent = (event, jwt) => axios.post("/api/events", event, authConfig(jwt));
 
 export const updateWeight = (name, weight, jwt) =>
-    axios.post(`/api/weight/${encodeURIComponent(name)}`, { weight }, authConfig(jwt));
+    axios.post(`/api/weights/${encodeURIComponent(name)}`, { weight }, authConfig(jwt));
 
 export const createUser = (username, password) => {
     return axios.post("/api/public/user/create", { username, password });
