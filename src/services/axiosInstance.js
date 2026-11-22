@@ -1,11 +1,10 @@
 import axios from "axios";
 
-const url = "http://localhost:8080";
+const baseURL = import.meta.env.VITE_API_URL || "https://workouts-be-mc8l.onrender.com";
 
 export const axiosConfig = {
-    baseURL: url,
+    baseURL: baseURL.replace(/\/+$/, ""),
+    timeout: 60000,
 };
-
-axios.defaults.withCredentials = false;
 
 export const axiosInstance = axios.create(axiosConfig);
