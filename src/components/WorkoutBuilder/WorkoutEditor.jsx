@@ -17,7 +17,7 @@ function WorkoutEditor({ workout, exercises, onWorkoutChange, onDelete }) {
             <section className={styles.content}>
                 <WorkoutDetailsForm
                     name={workout.name}
-                    emphasis={workout.emphasis}
+                    description={workout.description}
                     onFieldChange={updateWorkoutField}
                     onDelete={onDelete}
                 />

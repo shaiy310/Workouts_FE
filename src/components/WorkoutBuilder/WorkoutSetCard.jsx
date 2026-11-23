@@ -21,9 +21,12 @@ function WorkoutSetCard({ exercises, set, index, onChange, onRemove }) {
                         <span>Set Repeats</span>
                         <input
                             type="text"
-                            value={set.num}
+                            value={set.setNumber}
                             onChange={(event) =>
-                                onChange({ ...set, num: parseInt(event.target.value, 10) || 3 })
+                                onChange({
+                                    ...set,
+                                    setNumber: parseInt(event.target.value, 10) || 3,
+                                })
                             }
                         />
                     </label>

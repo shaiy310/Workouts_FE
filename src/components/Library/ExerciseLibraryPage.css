@@ -145,6 +145,23 @@
   cursor: pointer;
 }
 
+.weight-history-load-more {
+  display: block;
+  margin: 12px auto 0;
+  padding: 8px 12px;
+  border: 1px solid #d9e2ec;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #344b63;
+  font: inherit;
+  cursor: pointer;
+}
+
+.weight-history-load-more:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 .weight-history-popup ul {
   display: grid;
   gap: 8px;

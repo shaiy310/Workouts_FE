@@ -1,6 +1,6 @@
 import styles from "./WorkoutBuilder.module.css";
 
-function WorkoutDetailsForm({ name, emphasis, onFieldChange, onDelete }) {
+function WorkoutDetailsForm({ name, description, onFieldChange, onDelete }) {
     return (
         <div className={styles.card}>
             <div className={styles.cardHeader}>
@@ -22,12 +22,12 @@ function WorkoutDetailsForm({ name, emphasis, onFieldChange, onDelete }) {
                 </label>
 
                 <label className={styles.cardField}>
-                    <span>Workout emphasis</span>
+                    <span>Workout description</span>
                     <input
                         type="text"
                         placeholder="Strength / Hypertrophy / Conditioning"
-                        value={emphasis}
-                        onChange={(event) => onFieldChange("emphasis", event.target.value)}
+                        value={description}
+                        onChange={(event) => onFieldChange("description", event.target.value)}
                     />
                 </label>
             </div>

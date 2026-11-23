@@ -14,7 +14,19 @@ export const getMyWorkouts = (jwt) => axios.get("/api/workouts", authConfig(jwt)
 
 export const getWeights = (jwt) => axios.get("/api/weights", authConfig(jwt));
 
-export const getEvents = (jwt) => axios.get("/api/events", authConfig(jwt));
+export const getEvents = (jwt, filters = {}, signal) =>
+    axios.get("/api/events", {
+        ...authConfig(jwt),
+        params: filters,
+        signal,
+    });
+
+export const getWeightEventSummary = (jwt, exerciseName, signal) =>
+    axios.get("/api/events/weights/summary", {
+        ...authConfig(jwt),
+        params: exerciseName ? { exerciseName } : {},
+        signal,
+    });
 
 export const createWorkout = (workout, jwt) =>
     axios.post("/api/workouts/create", workout, authConfig(jwt));
@@ -34,3 +46,11 @@ export const createUser = (username, password) => {
 export const loginUser = (username, password) => {
     return axios.post("/api/public/authenticate", { username, password });
 };
+
+export function getResponseMessage(error) {
+    const responseData = error.response?.data;
+    if (typeof responseData === "string") return responseData;
+    if (responseData?.message) return responseData.message;
+    if (responseData) return JSON.stringify(responseData);
+    return error.message || "Request failed.";
+}

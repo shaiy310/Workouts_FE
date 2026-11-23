@@ -1,25 +1,25 @@
-import React from 'react';
+import React from "react";
 
-import WorkoutPage from '../../components/Workouts/WorkoutPage';
-import { workoutByday } from '../../tempDB';
-import { useAppState } from '../app/AppStateProvider';
+import WorkoutPage from "../../components/Workouts/WorkoutPage";
+import { workoutByday } from "../../tempDB";
+import { useAppState } from "../app/AppStateProvider";
+import { KineticTextLoader } from "../../components/ui/kinetic-text-loader";
 
 export function WorkoutFeature() {
-  const { exercises, workouts, weights, events, recordWorkout, recordWeightChange } = useAppState();
+    const { exercises, workouts, weights, recordWorkout, recordWeightChange } = useAppState();
 
-  if (!exercises) {
-    return <p>Loading...</p>;
-  }
+    if (!exercises) {
+        return <KineticTextLoader />;
+    }
 
-  return (
-    <WorkoutPage
-      exercises={exercises}
-      workouts={workouts}
-      workoutByday={workoutByday}
-      weights={weights}
-      events={events}
-      onWorkoutComplete={recordWorkout}
-      onWeightChange={recordWeightChange}
-    />
-  );
+    return (
+        <WorkoutPage
+            exercises={exercises}
+            workouts={workouts}
+            workoutByday={workoutByday}
+            weights={weights}
+            onWorkoutComplete={recordWorkout}
+            onWeightChange={recordWeightChange}
+        />
+    );
 }

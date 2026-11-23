@@ -12,7 +12,6 @@ function WorkoutPage({
     workouts,
     workoutByday,
     weights,
-    events,
     onWorkoutComplete,
     onWeightChange,
 }) {
@@ -20,9 +19,7 @@ function WorkoutPage({
 
     const workout = (workouts && workouts[workoutByday[day]]) || {};
     const today = getLocalDateKey();
-    const workoutAlreadyLogged = events.some(
-        (event) => event.type === "workout" && event.date === today && event.workoutDay === day,
-    );
+    const workoutAlreadyLogged = false; // TODO: fix
 
     return (
         <section className="workout-page">
@@ -55,7 +52,7 @@ function WorkoutPage({
             </h4>
             <div className="meta-info">
                 <strong>Duration:</strong> ~{workout.duration} Minutes &nbsp;|&nbsp;{" "}
-                <strong>Emphasis:</strong> {workout.emphasis}
+                <strong>Emphasis:</strong> {workout.description}
             </div>
             {workout.notes && (
                 <div className="notes">

@@ -5,16 +5,26 @@ import './ExerciseLibraryPage.css';
 import { exportAsJsonFile } from '../../utils';
 import PageHeader from '../Shared/PageHeader';
 
-function ExerciseLibraryPage({ exercises, weights, events }) {
+function ExerciseLibraryPage({
+    exercises,
+    weights,
+    weightEventSummary,
+    summaryLoading,
+    summaryError,
+    weightHistoryByExercise,
+    historyLoading,
+    historyError,
+    onLoadWeightHistory,
+}) {
     const sortedExercises = sortObjectsByName(exercises);
     const [selectedExerciseName, setSelectedExerciseName] = React.useState(sortedExercises[0]?.name);
     const [isWeightHistoryOpen, setIsWeightHistoryOpen] = React.useState(false);
     const selectedExercise = sortedExercises.find((exercise) => exercise.name === selectedExerciseName);
     const currentWeight = weights[selectedExerciseName] ?? selectedExercise?.weight;
     const images = selectedExercise ? getExerciseImage(exercises, selectedExercise.name) : [];
-    const weightHistory = events
-        .filter((event) => event.type === 'weight' && event.exerciseName === selectedExerciseName)
-        .sort((first, second) => second.date.localeCompare(first.date) || second.id.localeCompare(first.id));
+    const weightSummary = weightEventSummary?.[selectedExerciseName];
+    const weightHistoryState = weightHistoryByExercise[selectedExerciseName];
+    const weightHistory = weightHistoryState?.items ?? [];
 
     React.useEffect(() => {
         if (!isWeightHistoryOpen) return undefined;
@@ -60,7 +70,10 @@ function ExerciseLibraryPage({ exercises, weights, events }) {
                     selectedObjectName={selectedExerciseName}
                     title="All exercises"
                     ariaLabel="Exercises"
-                    onSelect={setSelectedExerciseName}
+                    onSelect={(name) => {
+                        setSelectedExerciseName(name);
+                        setIsWeightHistoryOpen(false);
+                    }}
                 />
 
                 {selectedExercise && (
@@ -86,9 +99,17 @@ function ExerciseLibraryPage({ exercises, weights, events }) {
                                 <button
                                     type="button"
                                     className="weight-history-link"
-                                    onClick={() => setIsWeightHistoryOpen(true)}
+                                    onClick={() => {
+                                        setIsWeightHistoryOpen(true);
+                                        onLoadWeightHistory(selectedExercise.name, 0);
+                                    }}
                                 >
-                                    View weight changes ({weightHistory.length})
+                                    View weight changes
+                                    {weightSummary
+                                        ? ` (${weightSummary.weightChangeCount})`
+                                        : summaryLoading
+                                          ? " (…)"
+                                          : ""}
                                 </button>
                             </div>
                         </div>
@@ -115,6 +136,7 @@ function ExerciseLibraryPage({ exercises, weights, events }) {
                     </article>
                 )}
             </div>
+            {summaryError && <p role="alert">{summaryError}</p>}
             {isWeightHistoryOpen && selectedExercise && (
                 <div
                     className="weight-history-overlay"
@@ -142,6 +164,8 @@ function ExerciseLibraryPage({ exercises, weights, events }) {
                                 ×
                             </button>
                         </header>
+                        {historyLoading && <p>Loading weight changes...</p>}
+                        {historyError && <p role="alert">{historyError}</p>}
                         {weightHistory.length > 0 ? (
                             <ul>
                                 {weightHistory.map((event) => (
@@ -159,9 +183,25 @@ function ExerciseLibraryPage({ exercises, weights, events }) {
                                     </li>
                                 ))}
                             </ul>
-                        ) : (
+                        ) : !historyLoading && !historyError ? (
                             <p className="exercise-weight-history-empty">No weight changes logged yet.</p>
-                        )}
+                        ) : null}
+                        {weightHistoryState &&
+                            weightHistory.length < weightHistoryState.totalCount && (
+                                <button
+                                    type="button"
+                                    className="weight-history-load-more"
+                                    disabled={historyLoading}
+                                    onClick={() =>
+                                        onLoadWeightHistory(
+                                            selectedExercise.name,
+                                            weightHistoryState.page + 1,
+                                        )
+                                    }
+                                >
+                                    {historyLoading ? "Loading..." : "Load older changes"}
+                                </button>
+                            )}
                     </section>
                 </div>
             )}

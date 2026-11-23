@@ -6,22 +6,14 @@ import {
     createEvent as createEventRequest,
     createWorkout as createWorkoutRequest,
     getAllExercises,
-    getEvents as getEventsRequest,
     getMyWorkouts,
     getWeights,
     updateWeight as updateWeightRequest,
     updateWorkout,
+    getResponseMessage,
 } from "../../services/api";
 
 const AppStateContext = React.createContext(null);
-
-function getResponseMessage(error) {
-    const responseData = error.response?.data;
-    if (typeof responseData === "string") return responseData;
-    if (responseData?.message) return responseData.message;
-    if (responseData) return JSON.stringify(responseData);
-    return error.message || "Request failed.";
-}
 
 function toNamedMap(data) {
     if (Array.isArray(data)) {
@@ -50,11 +42,8 @@ export function AppStateProvider({ children }) {
     const { auth } = useAuth();
     const [exercises, setExercises] = React.useState();
     const [workouts, setWorkouts] = React.useState({});
-    const [events, setEvents] = React.useState([]);
     const [weights, setWeights] = React.useState({});
     const [error, setError] = React.useState("");
-    const [eventsLoading, setEventsLoading] = React.useState(false);
-    const pendingWorkoutEvents = React.useRef(new Set());
 
     React.useEffect(() => {
         let active = true;
@@ -80,14 +69,11 @@ export function AppStateProvider({ children }) {
         if (!auth?.jwt) {
             setWorkouts({});
             setWeights({});
-            setEvents([]);
-            setEventsLoading(false);
             return undefined;
         }
 
         setWorkouts({});
         setWeights({});
-        setEvents([]);
 
         Promise.all([getMyWorkouts(auth.jwt), getWeights(auth.jwt)])
             .then(([workoutResponse, weightResponse]) => {
@@ -105,24 +91,6 @@ export function AppStateProvider({ children }) {
         return () => {
             active = false;
         };
-    }, [auth?.jwt]);
-
-    const loadEvents = React.useCallback(async () => {
-        if (!auth?.jwt) {
-            setEvents([]);
-            return;
-        }
-
-        setEventsLoading(true);
-        setError("");
-        try {
-            const { data } = await getEventsRequest(auth.jwt);
-            setEvents(Array.isArray(data) ? data : []);
-        } catch (requestError) {
-            setError(`Could not load events: ${getResponseMessage(requestError)}`);
-        } finally {
-            setEventsLoading(false);
-        }
     }, [auth?.jwt]);
 
     const createWorkout = React.useCallback(
@@ -171,13 +139,6 @@ export function AppStateProvider({ children }) {
     const recordWorkout = React.useCallback(
         async (day, workout) => {
             const date = getLocalDateKey();
-            const pendingKey = `${date}-${day}`;
-            const alreadyLogged = events.some(
-                (event) =>
-                    event.type === "workout" && event.date === date && event.workoutDay === day,
-            );
-            if (alreadyLogged || pendingWorkoutEvents.current.has(pendingKey)) return;
-            pendingWorkoutEvents.current.add(pendingKey);
 
             const event = {
                 event_type: "workout",
@@ -190,24 +151,12 @@ export function AppStateProvider({ children }) {
             try {
                 if (!auth?.jwt) throw new Error("Log in before logging a workout.");
                 await createEventRequest(event, auth?.jwt);
-                setEvents((currentEvents) =>
-                    currentEvents.some(
-                        (currentEvent) =>
-                            currentEvent.type === "workout" &&
-                            currentEvent.date === date &&
-                            currentEvent.workoutDay === day,
-                    )
-                        ? currentEvents
-                        : [...currentEvents, event],
-                );
             } catch (requestError) {
                 setError(`Could not save workout event: ${getResponseMessage(requestError)}`);
                 throw requestError;
-            } finally {
-                pendingWorkoutEvents.current.delete(pendingKey);
             }
         },
-        [auth?.jwt, events],
+        [auth?.jwt],
     );
 
     const recordWeightChange = React.useCallback(
@@ -236,33 +185,27 @@ export function AppStateProvider({ children }) {
                 throw requestError;
             }
         },
-        [auth?.jwt, events],
+        [auth?.jwt],
     );
 
     const value = React.useMemo(
         () => ({
             exercises,
             workouts,
-            events,
             weights,
             createWorkout,
             deleteWorkout,
             recordWorkout,
             recordWeightChange,
-            loadEvents,
-            eventsLoading,
         }),
         [
             exercises,
             workouts,
-            events,
             weights,
             createWorkout,
             deleteWorkout,
             recordWorkout,
             recordWeightChange,
-            loadEvents,
-            eventsLoading,
         ],
     );
 
