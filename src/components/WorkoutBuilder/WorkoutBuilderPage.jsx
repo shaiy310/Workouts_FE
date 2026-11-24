@@ -12,14 +12,14 @@ import {
     createWorkoutDraft,
     serializeWorkoutDraft,
 } from "./workoutBuilderUtils";
+import { getResponseMessage } from "../../services/api";
+import { useNotification } from "../Shared/Notification";
 
 function WorkoutBuilderPage({ workouts, exercises, createWorkout, deleteWorkout }) {
     const sortedWorkouts = React.useMemo(() => sortObjectsByName(workouts), [workouts]);
-    const [workout, setWorkout] = React.useState(
-        () => createWorkoutDraft(sortedWorkouts[0]),
-    );
-    const [saveError, setSaveError] = React.useState("");
+    const [workout, setWorkout] = React.useState(() => createWorkoutDraft(sortedWorkouts[0]));
     const [isCreatingNew, setIsCreatingNew] = React.useState(false);
+    const notification = useNotification();
 
     React.useEffect(() => {
         if (!workout.name && !isCreatingNew && sortedWorkouts.length > 0)
@@ -27,7 +27,6 @@ function WorkoutBuilderPage({ workouts, exercises, createWorkout, deleteWorkout 
     }, [sortedWorkouts, workout.name, isCreatingNew]);
 
     async function saveWorkout() {
-        setSaveError("");
         try {
             await createWorkout({
                 ...serializeWorkoutDraft(workout),
@@ -35,9 +34,11 @@ function WorkoutBuilderPage({ workouts, exercises, createWorkout, deleteWorkout 
             });
             setIsCreatingNew(false);
         } catch (error) {
-            setSaveError(
-                error.response?.data?.message || error.message || "Could not save workout.",
-            );
+            notification({
+                message: getResponseMessage(error),
+                icon: "⚠",
+                timeout: 1.5,
+            });
         }
     }
 
@@ -67,18 +68,11 @@ function WorkoutBuilderPage({ workouts, exercises, createWorkout, deleteWorkout 
                         },
                     },
                     {
-                        text: "Save",
-                        isPrimary: true,
-                        onClick: saveWorkout,
-                    },
-                    {
                         text: "Export All",
                         onClick: exportWorkouts,
                     },
                 ]}
             />
-            {saveError && <p role="alert">{saveError}</p>}
-
             <section className={styles.layout}>
                 <ObjectDirectoryList
                     objects={sortedWorkouts}
@@ -96,6 +90,7 @@ function WorkoutBuilderPage({ workouts, exercises, createWorkout, deleteWorkout 
                     exercises={exercises}
                     onWorkoutChange={setWorkout}
                     onDelete={deleteWorkoutCallBack}
+                    onSave={saveWorkout}
                 />
             </section>
         </section>

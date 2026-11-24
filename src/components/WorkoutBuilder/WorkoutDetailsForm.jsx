@@ -1,13 +1,18 @@
 import styles from "./WorkoutBuilder.module.css";
 
-function WorkoutDetailsForm({ name, description, onFieldChange, onDelete }) {
+function WorkoutDetailsForm({ name, description, onFieldChange, onDelete, onSave }) {
     return (
         <div className={styles.card}>
             <div className={styles.cardHeader}>
                 <h2>Workout details</h2>
-                <button type="button" className={styles.button} onClick={onDelete}>
-                    Delete
-                </button>
+                <div className={styles.cardHeaderButtons}>
+                    <button type="button" className={styles.button} onClick={onDelete}>
+                        Delete
+                    </button>
+                    <button type="button" className={styles.button} onClick={onSave}>
+                        Save
+                    </button>
+                </div>
             </div>
 
             <div className={styles.cardFieldGroup}>

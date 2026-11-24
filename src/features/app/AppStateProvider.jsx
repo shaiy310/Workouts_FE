@@ -98,7 +98,8 @@ export function AppStateProvider({ children }) {
             const workoutId = workout.id ?? workout.workoutId;
             setError("");
             try {
-                if (!auth?.jwt) throw new Error("Log in before saving a workout.");
+                if (!auth?.jwt)
+                    throw new Error("Log in before saving a workout.");
                 const response = workoutId
                     ? await updateWorkout(workoutId, workout, auth?.jwt)
                     : await createWorkoutRequest(workout, auth?.jwt);
@@ -141,10 +142,10 @@ export function AppStateProvider({ children }) {
             const date = getLocalDateKey();
 
             const event = {
-                event_type: "workout",
-                event_date: date,
-                workout_name: workout.name || `Day ${day} workout`,
-                workout_description: workout.description,
+                type: "workout",
+                date: date,
+                workoutName: workout.name || `Day ${day} workout`,
+                workoutDescription: workout.description,
             };
 
             setError("");
@@ -164,22 +165,11 @@ export function AppStateProvider({ children }) {
             if (previousWeight === newWeight) return;
 
             const date = getLocalDateKey();
-            const event = {
-                event_type: "weight",
-                event_date: date,
-                exercise_name: exerciseName,
-                previous_weight: previousWeight,
-                new_weight: newWeight,
-            };
-
             setError("");
             try {
                 if (!auth?.jwt) throw new Error("Log in before updating weights.");
-                await Promise.all([
-                    updateWeightRequest(exerciseName, newWeight, auth?.jwt),
-                    createEventRequest(event, auth?.jwt),
-                ]);
                 setWeights((currentWeights) => ({ ...currentWeights, [exerciseName]: newWeight }));
+                await Promise.resolve(updateWeightRequest(exerciseName, newWeight, auth?.jwt));
             } catch (requestError) {
                 setError(`Could not save weight: ${getResponseMessage(requestError)}`);
                 throw requestError;
