@@ -1,11 +1,12 @@
 import React from "react";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { loginUser } from "../../../src/services/api";
+import { getUserProfile, loginUser } from "../../../src/services/api";
 import { AuthProvider, useAuth } from "../../../src/features/auth/AuthProvider";
 
 vi.mock("../../../src/services/api", () => ({
+    getUserProfile: vi.fn(),
     loginUser: vi.fn(),
 }));
 
@@ -46,13 +47,101 @@ describe("AuthProvider persistence", () => {
         vi.restoreAllMocks();
     });
 
-    it("restores saved credentials when the provider mounts", () => {
+    it("restores saved credentials only after the backend validates them", async () => {
         const credentials = { username: "test-user", jwt: "saved-token" };
         localStorage.setItem("auth", JSON.stringify(credentials));
+        vi.mocked(getUserProfile).mockResolvedValue({ status: 200 });
 
         renderAuthControls();
 
-        expect(screen.getByTestId("auth").textContent).toBe(JSON.stringify(credentials));
+        expect(screen.getByTestId("auth").textContent).toBe("");
+        await waitFor(() => {
+            expect(screen.getByTestId("auth").textContent).toBe(JSON.stringify(credentials));
+        });
+        expect(getUserProfile).toHaveBeenCalledWith(credentials.jwt);
+    });
+
+    it("clears saved credentials when the backend rejects them", async () => {
+        localStorage.setItem(
+            "auth",
+            JSON.stringify({ username: "test-user", jwt: "expired-token" }),
+        );
+        vi.mocked(getUserProfile).mockRejectedValue({ response: { status: 401 } });
+        vi.spyOn(console, "warn").mockImplementation(() => {});
+
+        renderAuthControls();
+
+        await waitFor(() => {
+            expect(localStorage.getItem("auth")).toBeNull();
+        });
+        expect(screen.getByTestId("auth").textContent).toBe("");
+    });
+
+    it("requires an exact HTTP 200 response to restore saved credentials", async () => {
+        localStorage.setItem(
+            "auth",
+            JSON.stringify({ username: "test-user", jwt: "saved-token" }),
+        );
+        vi.mocked(getUserProfile).mockResolvedValue({ status: 204 });
+        vi.spyOn(console, "warn").mockImplementation(() => {});
+
+        renderAuthControls();
+
+        await waitFor(() => {
+            expect(localStorage.getItem("auth")).toBeNull();
+        });
+        expect(screen.getByTestId("auth").textContent).toBe("");
+    });
+
+    it("preserves saved credentials if the backend cannot be reached", async () => {
+        const credentials = { username: "test-user", jwt: "saved-token" };
+        localStorage.setItem("auth", JSON.stringify(credentials));
+        vi.mocked(getUserProfile).mockRejectedValue(new Error("Network unavailable"));
+        vi.spyOn(console, "error").mockImplementation(() => {});
+
+        renderAuthControls();
+
+        await waitFor(() => {
+            expect(console.error).toHaveBeenCalledWith(
+                "Could not verify saved authentication data.",
+                expect.any(Error),
+            );
+        });
+        expect(localStorage.getItem("auth")).toBe(JSON.stringify(credentials));
+        expect(screen.getByTestId("auth").textContent).toBe("");
+    });
+
+    it("does not let stale validation clear credentials from a newer login", async () => {
+        let rejectValidation;
+        vi.mocked(getUserProfile).mockReturnValue(
+            new Promise((resolve, reject) => {
+                rejectValidation = reject;
+            }),
+        );
+        vi.mocked(loginUser).mockResolvedValue({ data: { jwt: "new-token" } });
+        localStorage.setItem(
+            "auth",
+            JSON.stringify({ username: "test-user", jwt: "old-token" }),
+        );
+        renderAuthControls();
+
+        fireEvent.click(screen.getByRole("button", { name: "Login" }));
+        await waitFor(() => {
+            expect(localStorage.getItem("auth")).toBe(
+                JSON.stringify({ username: "test-user", jwt: "new-token" }),
+            );
+        });
+
+        await act(async () => {
+            rejectValidation({ response: { status: 401 } });
+        });
+
+        expect(localStorage.getItem("auth")).toBe(
+            JSON.stringify({ username: "test-user", jwt: "new-token" }),
+        );
+        expect(screen.getByTestId("auth").textContent).toBe(
+            JSON.stringify({ username: "test-user", jwt: "new-token" }),
+        );
     });
 
     it("stores credentials as JSON on login and removes them on logout", async () => {

@@ -8,16 +8,11 @@ function Menu() {
     const { auth } = useAuth();
 
     const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
-    const [username, SetUsername] = React.useState("");
     const closeSidebarOnMobile = () => {
         if (window.innerWidth <= 760) {
             setIsSidebarOpen(false);
         }
     };
-
-    React.useEffect(() => {
-        if (auth) SetUsername(auth.username);
-    }, [auth]);
 
     return (
         <aside className={`app-sidebar${isSidebarOpen ? " open" : ""}`}>
@@ -35,7 +30,7 @@ function Menu() {
                     <Link to="/" onClick={closeSidebarOnMobile}>
                         <h1>Workout Planner</h1>
                     </Link>
-                    {username ? `Hello ${username} | ${auth.username}` : ""}
+                    {auth?.username ? `Hello ${auth.username}` : ""}
                 </div>
             )}
             <nav className="app-navigation" aria-label="Main navigation">

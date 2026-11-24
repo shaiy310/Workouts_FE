@@ -1,14 +1,24 @@
-.loginForm {
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
   display: flex;
-  flex-direction: column;
-  margin: 0 auto;
-  gap: 1.5rem;
-  background-color: aliceblue;
+  align-items: safe center;
+  justify-content: center;
+  overflow-y: auto;
+  box-sizing: border-box;
   padding: 1rem;
-  width: 50%;
+  background: rgba(15, 23, 42, 0.3);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
 }
 
-.loginFormGroup {
+.center {
   display: flex;
-  gap: 0.5rem;
+  /* position: absolute; */
+  align-items: safe center;
+  justify-content: center;
+  height: 100vh;
+  /* inset: 0; */
+  /* z-index: 10000; */
 }
