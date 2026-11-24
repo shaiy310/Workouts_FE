@@ -44,18 +44,9 @@
   justify-content: center;
   min-height: 2.75rem;
   padding: 0.7rem 1rem;
+  border-color: rgba(15, 23, 42, 0.12);
   border-radius: 0.75rem;
   border: 1px solid transparent;
   cursor: pointer;
-}
-
-.page-button.primary {
-  background: rgba(26, 54, 93, 1);
-  color: #ffffff;
-}
-
-.page-button.secondary {
-  background: transparent;
-  border-color: rgba(15, 23, 42, 0.12);
-  color: #111827;
+  background: var(--accent-color);
 }

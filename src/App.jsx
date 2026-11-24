@@ -6,19 +6,24 @@ import { AppStateProvider } from "./features/app/AppStateProvider";
 import { AppRoutes } from "./features/app/AppRoutes";
 import Menu from "./components/Menu/Menu";
 import { AuthProvider } from "./features/auth/AuthProvider";
+import { LightLines } from "./components/ui/LightLines";
+import { NotificationProvider } from "./components/Shared/Notification";
 
 function App() {
     return (
         <AuthProvider>
-            <div className="app-shell">
-                <Menu />
+            <NotificationProvider>
+                <LightLines className="app-background" />
+                <div className="app-shell">
+                    <Menu />
 
-                <main className="app-main-content">
-                    <AppStateProvider>
-                        <AppRoutes />
-                    </AppStateProvider>
-                </main>
-            </div>
+                    <main className="app-main-content">
+                        <AppStateProvider>
+                            <AppRoutes />
+                        </AppStateProvider>
+                    </main>
+                </div>
+            </NotificationProvider>
         </AuthProvider>
     );
 }

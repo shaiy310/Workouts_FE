@@ -1,9 +1,18 @@
 .app-shell {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: flex-start;
-  gap: 24px;
+  gap: 15px;
   width: 100%;
+  min-height: 100vh;
   padding: 0;
+}
+
+.app-background {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .app-main-content {

@@ -40,11 +40,15 @@ export const updateWeight = (name, weight, jwt) =>
     axios.post(`/api/weights/${encodeURIComponent(name)}`, { weight }, authConfig(jwt));
 
 export const createUser = (username, password) => {
-    return axios.post("/api/public/user/create", { username, password });
+    return axios.post("/api/public/user", { username, password });
 };
 
 export const loginUser = (username, password) => {
     return axios.post("/api/public/authenticate", { username, password });
+};
+
+export const getUserProfile = (jwt) => {
+    return axios.get("/api/public/user/profile", authConfig(jwt));
 };
 
 export function getResponseMessage(error) {

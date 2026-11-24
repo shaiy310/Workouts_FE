@@ -1,6 +1,7 @@
 import React from "react";
 
-import './PageHeader.css'
+import "./PageHeader.css";
+import { LiquidButton } from "../ui/liquid-button";
 
 function PageHeader({ title, eyebrow, description, buttons }) {
     return (
@@ -11,18 +12,23 @@ function PageHeader({ title, eyebrow, description, buttons }) {
                 <p>{description}</p>
             </div>
 
-            {buttons && <div className="page-header__actions">
-                {buttons.map((btn) => {
-                    return <button
-                        type="button"
-                        className={"page-button " + (btn.isPrimary ? "primary" : "secondary")}
-                        onClick={btn.onClick}
-                    >
-                        {btn.text}
-                    </button>
-                })}
-            </div>
-            }
+            {buttons && (
+                <div className="page-header__actions">
+                    {buttons.map((btn) => {
+                        return (
+                            <LiquidButton
+                                key={btn.text}
+                                type="button"
+                                // variant={btn.isPrimary ? "accent" : "default"}
+                                className={"page-button"}
+                                onClick={btn.onClick}
+                            >
+                                {btn.text}
+                            </LiquidButton>
+                        );
+                    })}
+                </div>
+            )}
         </header>
     );
 }
