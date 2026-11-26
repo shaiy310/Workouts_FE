@@ -12,13 +12,3 @@
   -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
 }
-
-.center {
-  display: flex;
-  /* position: absolute; */
-  align-items: safe center;
-  justify-content: center;
-  height: 100vh;
-  /* inset: 0; */
-  /* z-index: 10000; */
-}

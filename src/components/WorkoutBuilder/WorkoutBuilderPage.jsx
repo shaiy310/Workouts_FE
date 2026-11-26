@@ -62,6 +62,7 @@ function WorkoutBuilderPage({ workouts, exercises, createWorkout, deleteWorkout 
                 buttons={[
                     {
                         text: "New",
+                        isPrimary: true,
                         onClick: () => {
                             setIsCreatingNew(true);
                             setWorkout(createWorkoutDraft());

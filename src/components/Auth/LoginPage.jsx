@@ -8,7 +8,7 @@ function LoginPage({ login }) {
     const { auth } = useAuth();
 
     return (
-        <section className={!auth ? styles.overlay : styles.center}>
+        <section className={!auth ? styles.overlay : "center"}>
             <LoginForm login={login} />
         </section>
     );

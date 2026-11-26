@@ -6,10 +6,18 @@ function WorkoutDetailsForm({ name, description, onFieldChange, onDelete, onSave
             <div className={styles.cardHeader}>
                 <h2>Workout details</h2>
                 <div className={styles.cardHeaderButtons}>
-                    <button type="button" className={styles.button} onClick={onDelete}>
+                    <button
+                        type="button"
+                        className={styles.button + " " + styles.buttonDanger}
+                        onClick={onDelete}
+                    >
                         Delete
                     </button>
-                    <button type="button" className={styles.button} onClick={onSave}>
+                    <button
+                        type="button"
+                        className={styles.button + " " + styles.buttonPrimary}
+                        onClick={onSave}
+                    >
                         Save
                     </button>
                 </div>

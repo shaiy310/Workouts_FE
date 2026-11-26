@@ -32,14 +32,33 @@
 }
 
 .buttonPrimary {
-  background: #111827;
-  color: #ffffff;
+  background: var(--surface-action-primary-bg);
+  color: var(--surface-action-primary-text-color);
+}
+
+.buttonPrimary:hover {
+  border-color: var(--surface-card-border-color);
 }
 
 .buttonSecondary {
-  background: transparent;
-  border-color: rgba(15, 23, 42, 0.12);
-  color: #111827;
+  background: var(--surface-action-secondary-bg);
+  border-color: var(--surface-action-secondary-border-color);
+  color: var(--surface-action-secondary-text-color);
+}
+
+.buttonSecondary:hover {
+  background: var(--surface-field-bg);
+  color: var(--surface-field-text-color);
+}
+
+.buttonDanger {
+  border-color: var(--surface-action-danger-bg);
+  background: var(--surface-action-danger-bg);
+  color: var(--surface-action-danger-text-color);
+}
+
+.buttonDanger:hover {
+  background: var(--surface-action-danger-hover-bg);
 }
 
 .card {
@@ -48,8 +67,11 @@
   gap: 1rem;
   padding: 1.25rem;
   border-radius: 1rem;
-  background: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--surface-card-border-color);
+  background: var(--surface-card-bg);
+  color: var(--surface-card-text-color);
+  backdrop-filter: blur(24px) saturate(1.4);
+  box-shadow: var(--surface-card-shadow);
 }
 
 .cardHeader {
@@ -57,6 +79,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+}
+
+.cardHeaderButtons {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .card h2,
@@ -74,9 +102,17 @@
   width: 100%;
   text-align: left;
   padding: 0.75rem 0.9rem;
-  border: 1px solid rgba(15, 23, 42, 0.12);
+  border: 1px solid var(--surface-field-border-color);
   border-radius: 0.75rem;
-  background: #f8fafc;
+  background: var(--surface-field-bg);
+  color: var(--surface-field-text-color);
+}
+
+.exerciseSelect:focus-visible,
+.cardField input:focus-visible,
+.exerciseField input:focus-visible {
+  outline: 2px solid var(--surface-card-border-color);
+  outline-offset: 2px;
 }
 
 .cardFieldGroup {
@@ -100,8 +136,9 @@
   /* width: 100%; */
   padding: 0.7rem 0.8rem;
   border-radius: 0.75rem;
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  background: #f8fafc;
+  border: 1px solid var(--surface-field-border-color);
+  background: var(--surface-field-bg);
+  color: var(--surface-field-text-color);
 }
 
 .setItem {
@@ -110,8 +147,8 @@
   gap: 1rem;
   padding: 1rem;
   border-radius: 0.9rem;
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  background: #f8fafc;
+  border: 2px solid var(--surface-card-border-color);
+  background: var(--surface-card-inset-bg);
 }
 
 .setItemHeader {
@@ -156,14 +193,15 @@
 .exerciseField input {
   padding: 0.75rem 0.89rem;
   border-radius: 0.75rem;
-  border: 1px solid rgba(15, 23, 42, 0.12);
-  background: #f8fafc;
+  border: 1px solid var(--surface-field-border-color);
+  background: var(--surface-field-bg);
+  color: var(--surface-field-text-color);
 }
 
 .workout-builder-link {
   border: 0;
   background: transparent;
-  color: #475569;
+  color: var(--surface-card-text-color);
   font: inherit;
   cursor: pointer;
 }
@@ -174,7 +212,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.75rem 0;
-  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  border-bottom: 1px solid var(--surface-card-divider-color);
 }
 
 .summaryRow:last-child {

@@ -13,6 +13,7 @@
 
 .page-eyebrow {
   margin: 0;
+  color: var(--page-header-text-color);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -22,14 +23,14 @@
 .page-header h2 {
   margin: 0;
   border: 0;
-  color: var(--accent-color);
+  color: var(--page-header-text-color);
   font-size: 30px;
   /* border-bottom: 2px solid #e2e8f0; */
 }
 
 .page-header__content > p:last-child {
   margin: 0;
-  color: #718096;
+  color: var(--page-header-text-color);
   font-size: 14px;
 }
 
@@ -44,9 +45,18 @@
   justify-content: center;
   min-height: 2.75rem;
   padding: 0.7rem 1rem;
-  border-color: rgba(15, 23, 42, 0.12);
   border-radius: 0.75rem;
-  border: 1px solid transparent;
+  border: 1px solid var(--page-header-secondary-border);
   cursor: pointer;
-  background: var(--accent-color);
+  background: var(--page-header-secondary-bg);
+}
+
+.page-button--primary {
+  border-color: var(--page-header-primary-border);
+  background: var(--page-header-primary-bg);
+}
+
+.page-button--secondary {
+  border-color: var(--page-header-secondary-border);
+  background: var(--page-header-secondary-bg);
 }

@@ -15,12 +15,17 @@ function PageHeader({ title, eyebrow, description, buttons }) {
             {buttons && (
                 <div className="page-header__actions">
                     {buttons.map((btn) => {
+                        const variant = btn.isPrimary ? "primary" : "secondary";
+
                         return (
                             <LiquidButton
                                 key={btn.text}
                                 type="button"
-                                // variant={btn.isPrimary ? "accent" : "default"}
-                                className={"page-button"}
+                                className={`page-button page-button--${variant}`}
+                                fillColor={`var(--page-header-${variant}-fill)`}
+                                textColor={`var(--page-header-${variant}-text)`}
+                                activeTextColor={`var(--page-header-${variant}-active-text)`}
+                                borderColor={`var(--page-header-${variant}-border)`}
                                 onClick={btn.onClick}
                             >
                                 {btn.text}
