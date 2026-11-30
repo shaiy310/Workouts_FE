@@ -4,6 +4,7 @@ import CalendarPage from "../../components/Calander/CalendarPage";
 import { useAuth } from "../auth/AuthProvider";
 import { getEvents, getResponseMessage } from "../../services/api";
 import { getLocalDateKey } from "../../utils";
+import KineticTextLoader from "../../components/ui/kinetic-text-loader";
 
 const EVENT_PAGE_SIZE = 50;
 
@@ -96,9 +97,13 @@ export function CalendarFeature() {
 
     return (
         <>
-            {eventsLoading && <p>Loading events...</p>}
+            {eventsLoading && (
+                <div className="card center">
+                    <KineticTextLoader />
+                </div>
+            )}
             {loadError && <p role="alert">{loadError}</p>}
-            {!eventsLoading && (
+            {!loadError && (
                 <CalendarPage events={events} visibleMonth={visibleMonth} moveMonth={moveMonth} />
             )}
         </>
