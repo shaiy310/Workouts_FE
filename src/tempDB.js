@@ -631,13 +631,6 @@ export const tempExercises = {
         weight: 5,
         imagePath: "/Imgs/Dumbbell Bulgarian Split Squat.gif",
     },
-    "Dumbbell Lying Bench Press": {
-        name: "Dumbbell Lying Bench Press",
-        equipment: "DUMBBELL",
-        muscleGroup: "Chest",
-        weight: 0,
-        imagePath: "/Imgs/Dumbbell Lying Bench Press.gif",
-    },
     "Dumbbell Lying Chest Fly": {
         name: "Dumbbell Lying Chest Fly",
         equipment: "DUMBBELL",
@@ -787,7 +780,7 @@ export const tempExercises = {
     },
     "Dumbbell Standing Goblet Squat": {
         name: "Dumbbell Standing Goblet Squat",
-        equipment: "KETTLEBELL",
+        equipment: "DUMBBELL",
         muscleGroup: "Quadriceps",
         weight: 0,
         imagePath:
