@@ -77,12 +77,15 @@ function WorkoutBuilderPage({ workouts, exercises, createWorkout, deleteWorkout 
             <section className={styles.layout}>
                 <ObjectDirectoryList
                     objects={sortedWorkouts}
-                    selectedObjectName={workout.name}
+                    selectedObjectId={workout.id}
                     title="All Workouts"
                     ariaLabel="Workouts"
-                    onSelect={(name) => {
+                    onSelect={(id) => {
+                        const selectedWorkout = sortedWorkouts.find(
+                            (candidate) => candidate.id === id,
+                        );
                         setIsCreatingNew(false);
-                        setWorkout(createWorkoutDraft(workouts[name]));
+                        setWorkout(createWorkoutDraft(selectedWorkout));
                     }}
                 />
 

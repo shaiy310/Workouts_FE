@@ -19,13 +19,10 @@ function ExerciseLibraryPage({
     onLoadWeightHistory,
 }) {
     const sortedExercises = sortObjectsByName(exercises);
-    const [selectedExerciseName, setSelectedExerciseName] = React.useState(
-        sortedExercises[0]?.name,
-    );
+    const [selectedExerciseId, setSelectedExerciseId] = React.useState(sortedExercises[0]?.id);
     const [isWeightHistoryOpen, setIsWeightHistoryOpen] = React.useState(false);
-    const selectedExercise = sortedExercises.find(
-        (exercise) => exercise.name === selectedExerciseName,
-    );
+    const selectedExercise = sortedExercises.find((exercise) => exercise.id === selectedExerciseId);
+    const selectedExerciseName = selectedExercise?.name;
     const currentWeight = weights[selectedExerciseName] ?? selectedExercise?.weight;
     const images = selectedExercise ? getExerciseImage(exercises, selectedExercise.name) : [];
     const weightSummary = weightEventSummary?.[selectedExerciseName];
@@ -72,11 +69,11 @@ function ExerciseLibraryPage({
             <div className="exercise-library-layout">
                 <ObjectDirectoryList
                     objects={sortedExercises}
-                    selectedObjectName={selectedExerciseName}
+                    selectedObjectId={selectedExerciseId}
                     title="All exercises"
                     ariaLabel="Exercises"
-                    onSelect={(name) => {
-                        setSelectedExerciseName(name);
+                    onSelect={(id) => {
+                        setSelectedExerciseId(id);
                         setIsWeightHistoryOpen(false);
                     }}
                 />

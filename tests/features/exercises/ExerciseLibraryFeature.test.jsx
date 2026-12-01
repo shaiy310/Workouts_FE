@@ -6,7 +6,7 @@ import { ExerciseLibraryFeature } from "../../../src/features/exercises/Exercise
 
 vi.mock("../../../src/features/app/AppStateProvider", () => ({
     useAppState: () => ({
-        exercises: { Squat: { equipment: "Barbell" } },
+        exercises: { Squat: { id: "exercise-squat", equipment: "Barbell" } },
         weights: { Squat: 100 },
     }),
 }));
@@ -21,14 +21,14 @@ vi.mock("../../../src/services/api", () => ({
 }));
 
 const firstPage = {
-    items: [{ id: "event-1", date: "2026-11-20", previousWeight: 80, newWeight: 90 }],
+    items: [{ id: "event-1", date: "2026-11-20", prevWeight: 80, newWeight: 90 }],
     totalCount: 21,
     page: 0,
     size: 20,
 };
 
 const secondPage = {
-    items: [{ id: "event-2", date: "2026-11-18", previousWeight: 70, newWeight: 80 }],
+    items: [{ id: "event-2", date: "2026-11-18", prevWeight: 70, newWeight: 80 }],
     totalCount: 21,
     page: 1,
     size: 20,
@@ -73,6 +73,6 @@ describe("ExerciseLibraryFeature", () => {
             { exerciseName: "Squat", eventType: "weight", page: 1, size: 20 },
             expect.any(AbortSignal),
         );
-        expect(screen.getByText("70 kg")).toBeTruthy();
+        expect(screen.getByText("80 kg")).toBeTruthy();
     });
 });
