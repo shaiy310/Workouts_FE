@@ -5,23 +5,27 @@ import { getEvents, getWeightEventSummary, getResponseMessage } from "../../serv
 import { useAppState } from "../app/AppStateProvider";
 import { useAuth } from "../auth/AuthProvider";
 import { KineticTextLoader } from "../../components/ui/kinetic-text-loader";
+import type { WeightEvent, WeightEventSummary, WeightHistoryPage } from "../../types";
 
 const WEIGHT_HISTORY_PAGE_SIZE = 20;
 
-function isWeightSummaryMap(value) {
+function isWeightSummaryMap(value: unknown): value is Record<string, WeightEventSummary> {
     return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
 export function ExerciseLibraryFeature() {
     const { exercises, weights } = useAppState();
     const { auth } = useAuth();
-    const [weightEventSummary, setWeightEventSummary] = React.useState(null);
+    const [weightEventSummary, setWeightEventSummary] =
+        React.useState<Record<string, WeightEventSummary> | null>(null);
     const [summaryLoading, setSummaryLoading] = React.useState(false);
     const [summaryError, setSummaryError] = React.useState("");
-    const [weightHistoryByExercise, setWeightHistoryByExercise] = React.useState({});
+    const [weightHistoryByExercise, setWeightHistoryByExercise] = React.useState<
+        Record<string, WeightHistoryPage>
+    >({});
     const [historyLoading, setHistoryLoading] = React.useState(false);
     const [historyError, setHistoryError] = React.useState("");
-    const historyRequest = React.useRef(null);
+    const historyRequest = React.useRef<AbortController | null>(null);
 
     React.useEffect(() => {
         let active = true;
@@ -65,7 +69,7 @@ export function ExerciseLibraryFeature() {
     }, [auth?.jwt]);
 
     const loadWeightHistory = React.useCallback(
-        async (exerciseName, page = 0) => {
+        async (exerciseName: string, page = 0): Promise<void> => {
             if (!auth?.jwt || !exerciseName) return;
             if (page === 0 && weightHistoryByExercise[exerciseName]) {
                 setHistoryError("");
@@ -98,7 +102,8 @@ export function ExerciseLibraryFeature() {
                     !Number.isInteger(result.page) ||
                     result.page !== page ||
                     !Number.isSafeInteger(result.size) ||
-                    result.size <= 0
+                    result.size <= 0 ||
+                    result.items.some((event) => event.type !== "weight")
                 ) {
                     throw new Error("The weight history response was invalid.");
                 }
@@ -110,7 +115,7 @@ export function ExerciseLibraryFeature() {
                         ...current,
                         [exerciseName]: {
                             ...result,
-                            items: [...previousItems, ...result.items],
+                            items: [...previousItems, ...result.items] as WeightEvent[],
                         },
                     };
                 });

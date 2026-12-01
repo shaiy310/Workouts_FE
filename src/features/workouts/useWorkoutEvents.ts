@@ -1,8 +1,14 @@
 import React from 'react';
 
 import { getLocalDateKey } from '../../utils';
+import type { Workout, WorkoutEvent } from "../../types";
 
-function readStoredValue(key, fallback) {
+interface LegacyWorkoutEvent extends WorkoutEvent {
+  workoutDay?: number;
+  workoutTitle?: string;
+}
+
+function readStoredValue<T>(key: string, fallback: T): T {
   if (typeof window === 'undefined') return fallback;
 
   const storedValue = window.localStorage.getItem(key);
@@ -16,8 +22,13 @@ function readStoredValue(key, fallback) {
   }
 }
 
-export function useWorkoutEvents(storageKey = 'workout-planner-events', initialValue = []) {
-  const [events, setEvents] = React.useState(() => readStoredValue(storageKey, initialValue));
+export function useWorkoutEvents(
+  storageKey = 'workout-planner-events',
+  initialValue: WorkoutEvent[] = [],
+) {
+  const [events, setEvents] = React.useState<WorkoutEvent[]>(() =>
+    readStoredValue(storageKey, initialValue),
+  );
 
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -25,12 +36,12 @@ export function useWorkoutEvents(storageKey = 'workout-planner-events', initialV
     }
   }, [events, storageKey]);
 
-  const recordWorkout = React.useCallback((day, workout) => {
+  const recordWorkout = React.useCallback((day: number, workout: Workout) => {
     const today = getLocalDateKey();
 
     setEvents((currentEvents) => {
       const alreadyLogged = currentEvents.some(
-        (event) => event.type === 'workout' && event.date === today && event.workoutDay === day
+        (event) => event.type === 'workout' && event.date === today
       );
 
       if (alreadyLogged) return currentEvents;
@@ -41,8 +52,8 @@ export function useWorkoutEvents(storageKey = 'workout-planner-events', initialV
           id: `${Date.now()}-${Math.random()}`,
           type: 'workout',
           date: today,
-          workoutDay: day,
-          workoutTitle: workout.name || `Day ${day} workout`,
+          workoutName: workout.name || `Day ${day} workout`,
+          workoutDescription: workout.description,
         },
       ];
     });

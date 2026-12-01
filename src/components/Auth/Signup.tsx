@@ -6,11 +6,12 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faTimes, faInfoCircle } from "@fortawesome/free-solid-svg-icons";
 import { createUser } from "../../services/api";
 import { Link } from "react-router-dom";
+import { getResponseMessage } from "../../services/api";
 
 const USER_REGEX = /^[A-z][A-z0-9-_]{3,23}$/;
 
 function Signup() {
-    const userInput = React.useRef();
+    const userInput = React.useRef<HTMLInputElement>(null);
     const [username, setUsername] = React.useState("");
     const [isValidUsername, setIsValidUsername] = React.useState(false);
     const [isUsernameFocused, setIsUsernameFocused] = React.useState(false);
@@ -25,11 +26,11 @@ function Signup() {
     const [errorMessage, setErrorMessage] = React.useState("");
     const [success, setSuccess] = React.useState(false);
 
-    const userValidation = (s) => USER_REGEX.test(s);
-    const passwordValidation = (s) => s.length >= 6;
+    const userValidation = (s: string) => USER_REGEX.test(s);
+    const passwordValidation = (s: string) => s.length >= 6;
 
     React.useEffect(() => {
-        userInput.current.focus();
+        userInput.current?.focus();
     }, []);
 
     React.useEffect(() => {
@@ -42,7 +43,7 @@ function Signup() {
         setIsValidConfirmPassword(confirmPassword === password);
     }, [password, confirmPassword]);
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>): Promise<void> => {
         e.preventDefault();
 
         if (!userValidation(username) || !passwordValidation(password)) {
@@ -53,8 +54,8 @@ function Signup() {
         try {
             const res = await createUser(username, password);
             setSuccess(true);
-        } catch (err) {
-            setErrorMessage(err);
+        } catch (err: unknown) {
+            setErrorMessage(getResponseMessage(err));
         }
     };
 

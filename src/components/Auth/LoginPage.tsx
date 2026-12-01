@@ -4,7 +4,7 @@ import styles from "./LoginPage.module.css";
 import LoginForm from "./LoginForm";
 import { useAuth } from "../../features/auth/AuthProvider";
 
-function LoginPage({ login }) {
+function LoginPage({ login }: { login: (username: string, password: string) => Promise<void> }) {
     const { auth } = useAuth();
 
     return (

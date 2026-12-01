@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getEvents, getWeightEventSummary } from "../../../src/services/api";
 import { ExerciseLibraryFeature } from "../../../src/features/exercises/ExerciseLibraryFeature";
+import type { WeightHistoryPage } from "../../../src/types";
 
 vi.mock("../../../src/features/app/AppStateProvider", () => ({
     useAppState: () => ({
@@ -20,15 +21,29 @@ vi.mock("../../../src/services/api", () => ({
     getWeightEventSummary: vi.fn(),
 }));
 
-const firstPage = {
-    items: [{ id: "event-1", date: "2026-11-20", prevWeight: 80, newWeight: 90 }],
+const firstPage: WeightHistoryPage = {
+    items: [{
+        id: "event-1",
+        date: "2026-11-20",
+        type: "weight",
+        exerciseName: "Squat",
+        prevWeight: 80,
+        newWeight: 90,
+    }],
     totalCount: 21,
     page: 0,
     size: 20,
 };
 
-const secondPage = {
-    items: [{ id: "event-2", date: "2026-11-18", prevWeight: 70, newWeight: 80 }],
+const secondPage: WeightHistoryPage = {
+    items: [{
+        id: "event-2",
+        date: "2026-11-18",
+        type: "weight",
+        exerciseName: "Squat",
+        prevWeight: 70,
+        newWeight: 80,
+    }],
     totalCount: 21,
     page: 1,
     size: 20,

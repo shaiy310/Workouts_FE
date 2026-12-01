@@ -4,9 +4,9 @@ export const Equipment = Object.freeze({
     DUMBBELL: 'DUMBBELL',
     MACHINE: 'MACHINE',
     BODYWEIGHT: 'BODYWEIGHT'
-});
+} as const);
 
-export const weightVariations = {
+export const weightVariations: Record<string, Record<number, number[]>> = {
     [Equipment.BARBELL]: {
         1.0: [0, 0, 0],
         4.0: [1, 0, 0],
@@ -161,7 +161,7 @@ export const weightVariations = {
     }
 }
 
-export const weightOptions = {
+export const weightOptions: Record<string, (number | "BW")[]> = {
     [Equipment.BARBELL]: Object.keys(weightVariations[Equipment.BARBELL]).map(Number).sort((a, b) => a - b),
     [Equipment.DUMBBELL]: Object.keys(weightVariations[Equipment.DUMBBELL]).map(Number).sort((a, b) => a - b),
     [Equipment.MACHINE]: ['BW'],

@@ -1,6 +1,20 @@
 import styles from "./WorkoutBuilder.module.css";
 
-function WorkoutDetailsForm({ name, description, onFieldChange, onDelete, onSave }) {
+interface WorkoutDetailsFormProps {
+    name: string;
+    description?: string;
+    onFieldChange: (field: "name" | "description", value: string) => void;
+    onDelete: () => void;
+    onSave: () => void;
+}
+
+function WorkoutDetailsForm({
+    name,
+    description,
+    onFieldChange,
+    onDelete,
+    onSave,
+}: WorkoutDetailsFormProps) {
     return (
         <div className={styles.card}>
             <div className={styles.cardHeader}>

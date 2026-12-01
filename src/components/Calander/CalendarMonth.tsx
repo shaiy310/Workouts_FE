@@ -1,9 +1,24 @@
 import React from "react";
-import { getLocalDateKey } from "/src/utils";
+import { getLocalDateKey } from "@/utils";
+import type { CalendarEvent } from "../../types";
 
 const weekdayLabels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-function CalendarMonth({ visibleMonth, moveMonth, eventsByDate, selectedDate, setSelectedDate }) {
+interface CalendarMonthProps {
+    visibleMonth: Date;
+    moveMonth: (offset: number) => void;
+    eventsByDate: Record<string, CalendarEvent[]>;
+    selectedDate: string;
+    setSelectedDate: React.Dispatch<React.SetStateAction<string>>;
+}
+
+function CalendarMonth({
+    visibleMonth,
+    moveMonth,
+    eventsByDate,
+    selectedDate,
+    setSelectedDate,
+}: CalendarMonthProps) {
     const year = visibleMonth.getFullYear();
     const month = visibleMonth.getMonth();
     const firstWeekday = new Date(year, month, 1).getDay() % 7;

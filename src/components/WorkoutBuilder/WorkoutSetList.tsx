@@ -1,17 +1,24 @@
 import styles from "./WorkoutBuilder.module.css";
 import WorkoutSetCard from "./WorkoutSetCard";
 import { createEditorKey } from "./workoutBuilderUtils";
+import type { Exercise, NamedMap, WorkoutSet } from "../../types";
 
-function WorkoutSetList({ sets, exercises, onChange }) {
+interface WorkoutSetListProps {
+    sets: WorkoutSet[];
+    exercises: NamedMap<Exercise>;
+    onChange: (sets: WorkoutSet[]) => void;
+}
+
+function WorkoutSetList({ sets, exercises, onChange }: WorkoutSetListProps) {
     function addSet() {
         onChange([...sets, { editorKey: createEditorKey(), num: 3, rest: 60, exercises: [] }]);
     }
 
-    function updateSet(index, nextSet) {
+    function updateSet(index: number, nextSet: WorkoutSet) {
         onChange(sets.map((set, setIndex) => (setIndex === index ? nextSet : set)));
     }
 
-    function removeSet(index) {
+    function removeSet(index: number) {
         onChange(sets.filter((_, setIndex) => setIndex !== index));
     }
 

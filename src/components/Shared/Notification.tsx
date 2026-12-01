@@ -1,14 +1,40 @@
 import React from "react";
 import styles from "./Notification.module.css";
+import type { NotificationOptions } from "../../types";
 
-const NotificationContext = React.createContext(null);
-const alignmentsX = ["left", "middle", "right"];
-const alignmentsY = ["top", "middle", "bottom"];
+type AlignmentX = NonNullable<NotificationOptions["alignX"]>;
+type AlignmentY = NonNullable<NotificationOptions["alignY"]>;
+
+interface NotificationItem extends NotificationOptions {
+    id: number;
+    alignX: AlignmentX;
+    alignY: AlignmentY;
+}
+
+type Notify = (options: NotificationOptions) => void;
+
+const NotificationContext = React.createContext<Notify | null>(null);
+const alignmentsX: AlignmentX[] = ["left", "middle", "right"];
+const alignmentsY: AlignmentY[] = ["top", "middle", "bottom"];
 const FADE_DURATION_MS = 250;
 
-function NotificationCard({ notification, onDismiss }) {
-    const timerRef = React.useRef(null);
-    const exitTimerRef = React.useRef(null);
+function isAlignmentX(value: unknown): value is AlignmentX {
+    return alignmentsX.some((alignment) => alignment === value);
+}
+
+function isAlignmentY(value: unknown): value is AlignmentY {
+    return alignmentsY.some((alignment) => alignment === value);
+}
+
+function NotificationCard({
+    notification,
+    onDismiss,
+}: {
+    notification: NotificationItem;
+    onDismiss: (id: number) => void;
+}) {
+    const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+    const exitTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
     const isExitingRef = React.useRef(false);
     const [isExiting, setIsExiting] = React.useState(false);
     const timeout =
@@ -65,7 +91,7 @@ function NotificationCard({ notification, onDismiss }) {
             role={isClickable ? "button" : "status"}
             aria-live="polite"
             tabIndex={isClickable ? 0 : undefined}
-            onClick={notification.onClick}
+            onClick={() => notification.onClick?.()}
             onMouseEnter={pauseTimer}
             onMouseLeave={resetTimer}
             onFocus={pauseTimer}
@@ -81,13 +107,13 @@ function NotificationCard({ notification, onDismiss }) {
     );
 }
 
-export function NotificationProvider({ children }) {
-    const [notifications, setNotifications] = React.useState([]);
-    const nextId = React.useRef(0);
+export function NotificationProvider({ children }: { children: React.ReactNode }) {
+    const [notifications, setNotifications] = React.useState<NotificationItem[]>([]);
+    const nextId = React.useRef<number>(0);
 
-    const notification = React.useCallback((options = {}) => {
-        const alignX = alignmentsX.includes(options.alignX) ? options.alignX : "middle";
-        const alignY = alignmentsY.includes(options.alignY) ? options.alignY : "top";
+    const notification = React.useCallback((options: NotificationOptions) => {
+        const alignX = isAlignmentX(options.alignX) ? options.alignX : "middle";
+        const alignY = isAlignmentY(options.alignY) ? options.alignY : "top";
         const id = nextId.current++;
 
         setNotifications((current) => [
@@ -104,7 +130,7 @@ export function NotificationProvider({ children }) {
         ]);
     }, []);
 
-    const dismiss = React.useCallback((id) => {
+    const dismiss = React.useCallback((id: number) => {
         setNotifications((current) => current.filter((item) => item.id !== id));
     }, []);
 

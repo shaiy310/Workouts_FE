@@ -45,6 +45,7 @@ describe("CalendarFeature", () => {
         );
 
         const previousRequestSignal = vi.mocked(getEvents).mock.calls[0][2];
+        if (!previousRequestSignal) throw new Error("Expected the request abort signal.");
         fireEvent.click(screen.getByRole("button", { name: "Previous month" }));
 
         await waitFor(() => expect(getEvents).toHaveBeenCalledTimes(2));
@@ -59,6 +60,7 @@ describe("CalendarFeature", () => {
                         id: `event-${index}`,
                         date: "2026-11-05",
                         type: "workout",
+                        workoutName: "Upper body",
                     })),
                     totalCount: 21,
                     page: 0,
@@ -67,7 +69,12 @@ describe("CalendarFeature", () => {
             })
             .mockResolvedValueOnce({
                 data: {
-                    items: [{ id: "event-last", date: "2026-11-06", type: "workout" }],
+                    items: [{
+                        id: "event-last",
+                        date: "2026-11-06",
+                        type: "workout",
+                        workoutName: "Upper body",
+                    }],
                     totalCount: 21,
                     page: 1,
                     size: 20,

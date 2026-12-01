@@ -1,16 +1,23 @@
 import React from "react";
 import styles from "./WorkoutBuilder.module.css";
-import { sortObjectsByName } from "/src/utils";
+import { sortObjectsByName } from "@/utils";
 import { Options } from "../Shared/Options";
 import WorkoutExerciseRow from "./WorkoutExerciseRow";
 import { createEditorKey } from "./workoutBuilderUtils";
+import type { Exercise, ExercisePrescription, NamedMap } from "@/types";
 
 const EMPTY_EXERCISE = "Select exercise";
 
-function WorkoutExerciseList({ exercises, selectedExercises, onChange }) {
+interface WorkoutExerciseListProps {
+    exercises: NamedMap<Exercise>;
+    selectedExercises: ExercisePrescription[];
+    onChange: (exercises: ExercisePrescription[]) => void;
+}
+
+function WorkoutExerciseList({ exercises, selectedExercises, onChange }: WorkoutExerciseListProps) {
     const sortedExercises = React.useMemo(() => sortObjectsByName(exercises), [exercises]);
 
-    function updateExercise(index, nextExercise) {
+    function updateExercise(index: number, nextExercise: ExercisePrescription) {
         onChange(
             selectedExercises.map((exercise, exerciseIndex) =>
                 exerciseIndex === index ? nextExercise : exercise,
@@ -18,11 +25,11 @@ function WorkoutExerciseList({ exercises, selectedExercises, onChange }) {
         );
     }
 
-    function removeExercise(index) {
+    function removeExercise(index: number) {
         onChange(selectedExercises.filter((_, exerciseIndex) => exerciseIndex !== index));
     }
 
-    function addExercise(name) {
+    function addExercise(name: string) {
         if (name === EMPTY_EXERCISE) return;
         onChange([...selectedExercises, { editorKey: createEditorKey(), name, reps: 12 }]);
     }

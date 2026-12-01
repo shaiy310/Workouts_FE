@@ -1,22 +1,29 @@
 import React from "react";
 import { getUserProfile, loginUser } from "../../services/api";
 import { useNavigate } from "react-router-dom";
+import type { Auth } from "../../types";
 
-const AuthContext = React.createContext(null);
+interface AuthContextValue {
+    auth: Auth | null;
+    login: (username: string, password: string) => Promise<void>;
+    logout: () => void;
+}
+
+const AuthContext = React.createContext<AuthContextValue | null>(null);
 const AUTH_STORAGE_KEY = "auth";
 
-async function getStoredAuth(isCurrent = () => true) {
+async function getStoredAuth(isCurrent: () => boolean = () => true): Promise<Auth | null> {
     const storedAuth = localStorage.getItem(AUTH_STORAGE_KEY);
     if (!storedAuth) return null;
 
-    let auth;
+    let auth: unknown;
     try {
         auth = JSON.parse(storedAuth);
     } catch (error) {
         if (!(error instanceof SyntaxError)) throw error;
     }
 
-    if (!auth || typeof auth.username !== "string" || typeof auth.jwt !== "string" || !auth.jwt) {
+    if (!isAuth(auth)) {
         localStorage.removeItem(AUTH_STORAGE_KEY);
         console.warn("Invalid saved authentication data was cleared. Please sign in again.");
         return null;
@@ -27,7 +34,17 @@ async function getStoredAuth(isCurrent = () => true) {
         if (response.status === 200) return auth;
     } catch (error) {
         if (!isCurrent()) return null;
-        if (![401, 403].includes(error.response?.status)) {
+        const status =
+            typeof error === "object" &&
+            error !== null &&
+            "response" in error &&
+            typeof error.response === "object" &&
+            error.response !== null &&
+            "status" in error.response &&
+            typeof error.response.status === "number"
+                ? error.response.status
+                : undefined;
+        if (status !== 401 && status !== 403) {
             console.error("Could not verify saved authentication data.", error);
             return null;
         }
@@ -39,9 +56,21 @@ async function getStoredAuth(isCurrent = () => true) {
     return null;
 }
 
-export function AuthProvider({ children }) {
+function isAuth(value: unknown): value is Auth {
+    return (
+        typeof value === "object" &&
+        value !== null &&
+        "username" in value &&
+        typeof value.username === "string" &&
+        "jwt" in value &&
+        typeof value.jwt === "string" &&
+        value.jwt.length > 0
+    );
+}
+
+export function AuthProvider({ children }: { children: React.ReactNode }) {
     const navigate = useNavigate();
-    const [auth, setAuth] = React.useState(null);
+    const [auth, setAuth] = React.useState<Auth | null>(null);
     const authValidationVersion = React.useRef(0);
 
     React.useEffect(() => {
@@ -62,7 +91,7 @@ export function AuthProvider({ children }) {
     }, []);
 
     const doLogin = React.useCallback(
-        async (username, password) => {
+        async (username: string, password: string): Promise<void> => {
             authValidationVersion.current += 1;
             const res = await loginUser(username, password);
             const cred = { username, jwt: res.data.jwt };
@@ -81,7 +110,7 @@ export function AuthProvider({ children }) {
         setAuth(null);
     }, []);
 
-    const value = { auth, login: doLogin, logout };
+    const value: AuthContextValue = { auth, login: doLogin, logout };
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

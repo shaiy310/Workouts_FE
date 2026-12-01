@@ -3,10 +3,11 @@ import {
     createWorkoutDraft,
     serializeWorkoutDraft,
 } from "../../../src/components/WorkoutBuilder/workoutBuilderUtils";
+import type { Workout } from "../../../src/types";
 
 describe("workout draft helpers", () => {
     it("creates an isolated draft with stable editor keys", () => {
-        const workout = {
+        const workout: Partial<Workout> = {
             name: "Upper body",
             sets: [{ num: 3, rest: 60, exercises: [{ name: "Bench press", reps: 10 }] }],
         };
@@ -16,8 +17,8 @@ describe("workout draft helpers", () => {
         expect(draft.sets[0].editorKey).toBeTruthy();
         expect(draft.sets[0].exercises[0].editorKey).toBeTruthy();
         expect(draft.sets[0].editorKey).not.toBe(draft.sets[0].exercises[0].editorKey);
-        expect(workout.sets[0].editorKey).toBeUndefined();
-        expect(draft.sets[0]).not.toBe(workout.sets[0]);
+        expect(workout.sets?.[0].editorKey).toBeUndefined();
+        expect(draft.sets[0]).not.toBe(workout.sets?.[0]);
     });
 
     it("omits editor-only keys from the saved workout shape", () => {
@@ -35,7 +36,7 @@ describe("workout draft helpers", () => {
 
         expect(serializeWorkoutDraft(draft)).toEqual({
             name: "Upper body",
-            emphasis: "",
+            description: "",
             sets: [
                 {
                     num: 3,

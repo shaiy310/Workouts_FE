@@ -1,11 +1,30 @@
 import React from "react";
-import { sortObjectsByName, getExerciseImage } from "/src/utils";
+import { sortObjectsByName, getExerciseImage } from "@/utils";
 import ObjectDirectoryList from "../Shared/ObjectDirectoryList";
 import "./ExerciseLibraryPage.css";
 import { exportAsJsonFile } from "../../utils";
 import PageHeader from "../Shared/PageHeader";
 import { cn } from "../../lib/utils";
 import WeightChangePopup from "./WeightChangePopup";
+import type {
+    EntityId,
+    Exercise,
+    NamedMap,
+    WeightEventSummary,
+    WeightHistoryPage,
+} from "../../types";
+
+interface ExerciseLibraryPageProps {
+    exercises: NamedMap<Exercise>;
+    weights: Record<string, number>;
+    weightEventSummary: Record<string, WeightEventSummary> | null;
+    summaryLoading: boolean;
+    summaryError: string;
+    weightHistoryByExercise: Record<string, WeightHistoryPage>;
+    historyLoading: boolean;
+    historyError: string;
+    onLoadWeightHistory: (exerciseName: string, page?: number) => Promise<void>;
+}
 
 function ExerciseLibraryPage({
     exercises,
@@ -17,21 +36,30 @@ function ExerciseLibraryPage({
     historyLoading,
     historyError,
     onLoadWeightHistory,
-}) {
+}: ExerciseLibraryPageProps) {
     const sortedExercises = sortObjectsByName(exercises);
-    const [selectedExerciseId, setSelectedExerciseId] = React.useState(sortedExercises[0]?.id);
+    const [selectedExerciseId, setSelectedExerciseId] = React.useState<EntityId | undefined>(
+        sortedExercises[0]?.id,
+    );
     const [isWeightHistoryOpen, setIsWeightHistoryOpen] = React.useState(false);
     const selectedExercise = sortedExercises.find((exercise) => exercise.id === selectedExerciseId);
     const selectedExerciseName = selectedExercise?.name;
-    const currentWeight = weights[selectedExerciseName] ?? selectedExercise?.weight;
+    const currentWeight = selectedExerciseName
+        ? (weights[selectedExerciseName] ?? selectedExercise?.weight)
+        : undefined;
     const images = selectedExercise ? getExerciseImage(exercises, selectedExercise.name) : [];
-    const weightSummary = weightEventSummary?.[selectedExerciseName];
-    const weightHistoryState = weightHistoryByExercise[selectedExerciseName];
+    const weightSummary = selectedExerciseName
+        ? weightEventSummary?.[selectedExerciseName]
+        : undefined;
+    const weightChangeCount = weightSummary?.weightChangeCount ?? 0;
+    const weightHistoryState = selectedExerciseName
+        ? weightHistoryByExercise[selectedExerciseName]
+        : undefined;
 
     React.useEffect(() => {
         if (!isWeightHistoryOpen) return undefined;
 
-        function handleKeyDown(event) {
+        function handleKeyDown(event: KeyboardEvent): void {
             if (event.key === "Escape") setIsWeightHistoryOpen(false);
         }
 
@@ -39,8 +67,8 @@ function ExerciseLibraryPage({
         return () => window.removeEventListener("keydown", handleKeyDown);
     }, [isWeightHistoryOpen]);
 
-    function handleExport() {
-        const data = {};
+    function handleExport(): void {
+        const data: NamedMap<Exercise> = {};
 
         sortedExercises.forEach((exercise) => {
             data[exercise.name] = {
@@ -105,14 +133,14 @@ function ExerciseLibraryPage({
                                 <button
                                     type="button"
                                     className="weight-history-link"
-                                    disabled={!(weightSummary?.weightChangeCount > 0)}
+                                    disabled={weightChangeCount <= 0}
                                     onClick={() => {
                                         setIsWeightHistoryOpen(true);
                                         onLoadWeightHistory(selectedExercise.name, 0);
                                     }}
                                 >
-                                    {weightSummary?.weightChangeCount > 0
-                                        ? `View weight changes (${weightSummary.weightChangeCount})`
+                                    {weightChangeCount > 0
+                                        ? `View weight changes (${weightChangeCount})`
                                         : summaryLoading
                                           ? "View weight changes (…)"
                                           : "No weight changes"}

@@ -1,6 +1,15 @@
 import React from "react";
 
 import "./ObjectDirectoryList.css";
+import type { EntityId, NamedObject } from "../../types";
+
+interface ObjectDirectoryListProps {
+    objects: NamedObject[];
+    selectedObjectId?: EntityId;
+    onSelect: (id: EntityId) => void;
+    title?: string;
+    ariaLabel?: string;
+}
 
 function ObjectDirectoryList({
     objects,
@@ -8,19 +17,25 @@ function ObjectDirectoryList({
     onSelect,
     title = "All objects",
     ariaLabel = "Objects",
-}) {
+}: ObjectDirectoryListProps) {
     const [search, setSearch] = React.useState("");
     const searchId = React.useId();
-    const objectButtons = React.useRef(new Map());
+    const objectButtons = React.useRef(new Map<EntityId, HTMLButtonElement>());
+    if (objects.some((object) => object.id === undefined)) {
+        throw new Error("Every directory object must have an ID.");
+    }
     const normalizedSearch = search.trim().toLocaleLowerCase();
-    const matchingObjects = objects.filter((object) => {
+    const matchingObjects = objects.filter(
+        (object): object is NamedObject & { id: EntityId } => {
+            if (object.id === undefined) return false;
         const searchableText = `${object.name} ${object.description ?? ""}`.toLocaleLowerCase();
         return searchableText.includes(normalizedSearch);
-    });
+        },
+    );
     const selectedIndex = matchingObjects.findIndex((object) => object.id === selectedObjectId);
     const tabStopObjectId = selectedIndex >= 0 ? selectedObjectId : matchingObjects[0]?.id;
 
-    function handleKeyDown(event, index) {
+    function handleKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, index: number): void {
         if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
         event.preventDefault();
 

@@ -1,7 +1,8 @@
 import React from "react";
 import ActivityEventItem from "./ActivityEventItem";
+import type { CalendarEvent } from "../../types";
 
-function SelectedDayEvents({ dateLabel, events }) {
+function SelectedDayEvents({ dateLabel, events }: { dateLabel: string; events: CalendarEvent[] }) {
     return (
         <aside className="calendar-events" aria-live="polite">
             <h3>{dateLabel}</h3>

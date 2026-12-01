@@ -1,7 +1,20 @@
 import styles from "./WorkoutBuilder.module.css";
 import { Options } from "../Shared/Options";
+import type { Exercise, ExercisePrescription } from "../../types";
 
-function WorkoutExerciseRow({ exercise, exerciseOptions, onChange, onRemove }) {
+interface WorkoutExerciseRowProps {
+    exercise: ExercisePrescription;
+    exerciseOptions: Exercise[];
+    onChange: (exercise: ExercisePrescription) => void;
+    onRemove: () => void;
+}
+
+function WorkoutExerciseRow({
+    exercise,
+    exerciseOptions,
+    onChange,
+    onRemove,
+}: WorkoutExerciseRowProps) {
     return (
         <div className={styles.exerciseField}>
             <label>

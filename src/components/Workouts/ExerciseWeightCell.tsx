@@ -2,14 +2,34 @@ import React from 'react';
 
 import './ExerciseWeightCell.css';
 
-import { weightOptions } from '/src/constants';
-import { getWeightTooltip } from '/src/utils';
+import { weightOptions } from '@/constants';
+import { getWeightTooltip } from '@/utils';
 
-function ExerciseWeightCell({ exerciseName, equipment, index, i, weight, onWeightChange }) {
-    const tooltipText = getWeightTooltip(equipment, weight);
+interface ExerciseWeightCellProps {
+    exerciseName: string;
+    equipment: string;
+    index: number;
+    i: number;
+    weight: number;
+    onWeightChange: (
+        exerciseName: string,
+        previousWeight: number,
+        newWeight: number,
+    ) => Promise<void>;
+}
+
+function ExerciseWeightCell({
+    exerciseName,
+    equipment,
+    index,
+    i,
+    weight,
+    onWeightChange,
+}: ExerciseWeightCellProps) {
+    const tooltipText = getWeightTooltip(equipment, weight ?? 0);
     const opts = weightOptions[equipment] || weightOptions.BODYWEIGHT;
 
-    function handleWeightChange(delta) {
+    function handleWeightChange(delta: number) {
 
         const isBW = opts[0] === 'BW' || weight === 0;
         if (isBW) return;
@@ -23,7 +43,7 @@ function ExerciseWeightCell({ exerciseName, equipment, index, i, weight, onWeigh
         }
 
         const newVal = opts[newIdx];
-        if (newVal !== weight) {
+        if (typeof newVal === "number" && newVal !== weight) {
             Promise.resolve(onWeightChange(exerciseName, weight, newVal)).catch(() => {});
         }
     }

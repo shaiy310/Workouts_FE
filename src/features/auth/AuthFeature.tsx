@@ -4,7 +4,7 @@ import LoginPage from "../../components/Auth/LoginPage";
 import { useAuth } from "./AuthProvider";
 import Signup from "../../components/Auth/Signup";
 
-export function AuthFeature({ form }) {
+export function AuthFeature({ form }: { form: string }) {
     const { login } = useAuth();
 
     if (form === "signup") {

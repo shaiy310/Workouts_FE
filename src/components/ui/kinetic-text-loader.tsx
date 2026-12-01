@@ -3,11 +3,16 @@
 import React from "react";
 import "./KineticTextLoader.css";
 
+type KineticTextLoaderProps = React.HTMLAttributes<HTMLDivElement> & {
+    className?: string;
+    text?: string;
+};
+
 export function KineticTextLoader({
     className,
     text = "Loading",
     ...props
-}) {
+}: KineticTextLoaderProps) {
     const letters = text.split("");
 
     return (

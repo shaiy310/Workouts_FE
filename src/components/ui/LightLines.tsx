@@ -103,9 +103,19 @@ export function LightLines({
     lightColor = "#fff",
     lineColor = "#fff",
     children,
-}) {
-    const containerRef = React.useRef(null);
-    const frameRef = React.useRef(null);
+}: React.PropsWithChildren<{
+    className?: string;
+    lineCount?: number;
+    speed?: number;
+    linesOpacity?: number;
+    lightsOpacity?: number;
+    gradientFrom?: string;
+    gradientTo?: string;
+    lightColor?: string;
+    lineColor?: string;
+}>) {
+    const containerRef = React.useRef<HTMLDivElement | null>(null);
+    const frameRef = React.useRef<number | null>(null);
     const activeLineCount = Math.max(
         0,
         Math.min(lightPaths.length, Number.isFinite(lineCount) ? Math.floor(lineCount) : 5),
@@ -137,7 +147,7 @@ export function LightLines({
         }
 
         let isVisible = typeof IntersectionObserver === "undefined";
-        const animate = (time) => {
+        const animate = (time: number) => {
             if (isVisible) {
                 animations.forEach(({ element, from, to, duration, startTime }) => {
                     const progress = ((time - startTime) / 1000 / duration) % 1;
@@ -148,7 +158,7 @@ export function LightLines({
             frameRef.current = requestAnimationFrame(animate);
         };
 
-        let observer;
+        let observer: IntersectionObserver | undefined;
         if (typeof IntersectionObserver !== "undefined") {
             observer = new IntersectionObserver(([entry]) => {
                 isVisible = entry.isIntersecting;

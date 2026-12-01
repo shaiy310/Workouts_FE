@@ -12,45 +12,82 @@ import {
     updateWorkout,
     getResponseMessage,
 } from "../../services/api";
+import type { CalendarEvent, Exercise, NamedMap, Workout } from "../../types";
 
-const AppStateContext = React.createContext(null);
+interface AppStateValue {
+    exercises: NamedMap<Exercise> | undefined;
+    workouts: NamedMap<Workout>;
+    weights: Record<string, number>;
+    createWorkout: (workout: Workout) => Promise<Workout>;
+    deleteWorkout: (workoutName: string) => void;
+    recordWorkout: (day: number, workout: Workout) => Promise<void>;
+    recordWeightChange: (
+        exerciseName: string,
+        previousWeight: number | undefined,
+        newWeight: number,
+    ) => Promise<void>;
+}
 
-function toNamedMap(data) {
+const AppStateContext = React.createContext<AppStateValue | null>(null);
+
+function toNamedMap<T extends { name?: string }>(data: unknown): NamedMap<T> {
     if (Array.isArray(data)) {
-        return data.reduce((items, item) => {
-            if (item?.name) items[item.name] = item;
+        return data.reduce<NamedMap<T>>((items, item: unknown) => {
+            if (
+                typeof item === "object" &&
+                item !== null &&
+                "name" in item &&
+                typeof item.name === "string"
+            )
+                items[item.name] = item as T;
             return items;
         }, {});
     }
 
-    return data && typeof data === "object" ? data : {};
+    return data && typeof data === "object" && !Array.isArray(data)
+        ? (data as NamedMap<T>)
+        : {};
 }
 
-function toWeightMap(data) {
+function toWeightMap(data: unknown): Record<string, number> {
     if (Array.isArray(data)) {
-        return data.reduce((items, item) => {
-            const name = item?.name || item?.exerciseName;
-            if (name) items[name] = item.weight ?? item.value;
+        return data.reduce<Record<string, number>>((items, item: unknown) => {
+            if (!item || typeof item !== "object") return items;
+            const name =
+                ("name" in item && typeof item.name === "string" && item.name) ||
+                ("exerciseName" in item &&
+                    typeof item.exerciseName === "string" &&
+                    item.exerciseName);
+            const weight =
+                "weight" in item && typeof item.weight === "number"
+                    ? item.weight
+                    : "value" in item && typeof item.value === "number"
+                      ? item.value
+                      : undefined;
+            if (name && weight !== undefined) items[name] = weight;
             return items;
         }, {});
     }
 
-    return data && typeof data === "object" ? data : {};
+    if (data && typeof data === "object" && !Array.isArray(data)) {
+        return data as Record<string, number>;
+    }
+    return {};
 }
 
-export function AppStateProvider({ children }) {
+export function AppStateProvider({ children }: { children: React.ReactNode }) {
     const { auth } = useAuth();
-    const [exercises, setExercises] = React.useState();
-    const [workouts, setWorkouts] = React.useState({});
-    const [weights, setWeights] = React.useState({});
+    const [exercises, setExercises] = React.useState<NamedMap<Exercise>>();
+    const [workouts, setWorkouts] = React.useState<NamedMap<Workout>>({});
+    const [weights, setWeights] = React.useState<Record<string, number>>({});
     const [error, setError] = React.useState("");
 
     React.useEffect(() => {
         let active = true;
 
         getAllExercises()
-            .then(({ data }) => {
-                if (active) setExercises(toNamedMap(data));
+            .then((response) => {
+                if (active) setExercises(toNamedMap<Exercise>(response.data));
             })
             .catch((requestError) => {
                 if (active)
@@ -78,7 +115,7 @@ export function AppStateProvider({ children }) {
         Promise.all([getMyWorkouts(auth.jwt), getWeights(auth.jwt)])
             .then(([workoutResponse, weightResponse]) => {
                 if (!active) return;
-                setWorkouts(toNamedMap(workoutResponse.data));
+                setWorkouts(toNamedMap<Workout>(workoutResponse.data));
                 setWeights(toWeightMap(weightResponse.data));
             })
             .catch((requestError) => {
@@ -94,7 +131,7 @@ export function AppStateProvider({ children }) {
     }, [auth?.jwt]);
 
     const createWorkout = React.useCallback(
-        async (workout) => {
+        async (workout: Workout): Promise<Workout> => {
             const workoutId = workout.id ?? workout.workoutId;
             setError("");
             try {
@@ -105,7 +142,7 @@ export function AppStateProvider({ children }) {
                     : await createWorkoutRequest(workout, auth?.jwt);
                 const savedWorkout =
                     response.data && typeof response.data === "object"
-                        ? { ...workout, ...response.data }
+                        ? { ...workout, ...(response.data as Partial<Workout>) }
                         : workout;
 
                 setWorkouts((currentWorkouts) => {
@@ -115,8 +152,8 @@ export function AppStateProvider({ children }) {
                             (currentWorkout) =>
                                 (currentWorkout.id ?? currentWorkout.workoutId) === workoutId,
                         );
-                        if (previousWorkout?.name !== savedWorkout.name)
-                            delete updatedWorkouts[previousWorkout?.name];
+                        if (previousWorkout && previousWorkout.name !== savedWorkout.name)
+                            delete updatedWorkouts[previousWorkout.name];
                     }
                     updatedWorkouts[savedWorkout.name] = savedWorkout;
                     return updatedWorkouts;
@@ -129,7 +166,7 @@ export function AppStateProvider({ children }) {
         [auth?.jwt],
     );
 
-    const deleteWorkout = React.useCallback((workoutName) => {
+    const deleteWorkout = React.useCallback((workoutName: string) => {
         setWorkouts((currentWorkouts) => {
             const updatedWorkouts = { ...currentWorkouts };
             delete updatedWorkouts[workoutName];
@@ -138,10 +175,10 @@ export function AppStateProvider({ children }) {
     }, []);
 
     const recordWorkout = React.useCallback(
-        async (day, workout) => {
+        async (day: number, workout: Workout): Promise<void> => {
             const date = getLocalDateKey();
 
-            const event = {
+            const event: CalendarEvent = {
                 type: "workout",
                 date: date,
                 workoutName: workout.name || `Day ${day} workout`,
@@ -161,7 +198,11 @@ export function AppStateProvider({ children }) {
     );
 
     const recordWeightChange = React.useCallback(
-        async (exerciseName, previousWeight, newWeight) => {
+        async (
+            exerciseName: string,
+            previousWeight: number | undefined,
+            newWeight: number,
+        ): Promise<void> => {
             if (previousWeight === newWeight) return;
 
             const date = getLocalDateKey();
@@ -179,7 +220,7 @@ export function AppStateProvider({ children }) {
     );
 
     const value = React.useMemo(
-        () => ({
+        (): AppStateValue => ({
             exercises,
             workouts,
             weights,

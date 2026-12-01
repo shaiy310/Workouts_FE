@@ -4,8 +4,22 @@ import "./WorkoutPage.css";
 
 import WorkoutTable from "./WorkoutTable";
 
-import { getLocalDateKey } from "/src/utils";
+import { getLocalDateKey } from "@/utils";
 import PageHeader from "../Shared/PageHeader";
+import type { Exercise, NamedMap, Workout } from "../../types";
+
+interface WorkoutPageProps {
+    exercises: NamedMap<Exercise>;
+    workouts: NamedMap<Workout>;
+    workoutByday: Record<number, string>;
+    weights: Record<string, number>;
+    onWorkoutComplete: (day: number, workout: Workout) => Promise<void>;
+    onWeightChange: (
+        exerciseName: string,
+        previousWeight: number | undefined,
+        newWeight: number,
+    ) => Promise<void>;
+}
 
 function WorkoutPage({
     exercises,
@@ -14,10 +28,10 @@ function WorkoutPage({
     weights,
     onWorkoutComplete,
     onWeightChange,
-}) {
-    const [day, setCurrentDay] = React.useState(new Date().getDay() + 1 || 1);
+}: WorkoutPageProps) {
+    const [day, setCurrentDay] = React.useState<number>(new Date().getDay() + 1 || 1);
 
-    const workout = (workouts && workouts[workoutByday[day]]) || {};
+    const workout = workouts[workoutByday[day]];
     const today = getLocalDateKey();
     const workoutAlreadyLogged = false; // TODO: fix
 
@@ -31,30 +45,30 @@ function WorkoutPage({
 
             <div className="tabs" role="tablist" aria-label="Workout days">
                 {Object.keys(workoutByday).map((dayTab) => {
-                    dayTab = Number(dayTab);
+                    const dayNumber = Number(dayTab);
                     return (
                         <button
                             type="button"
-                            key={`day${dayTab}`}
-                            className={`tab-btn${dayTab === day ? " active" : ""}`}
+                            key={`day${dayNumber}`}
+                            className={`tab-btn${dayNumber === day ? " active" : ""}`}
                             role="tab"
-                            aria-selected={dayTab === day}
-                            onClick={() => setCurrentDay(dayTab)}
+                            aria-selected={dayNumber === day}
+                            onClick={() => setCurrentDay(dayNumber)}
                         >
-                            Day {dayTab}
+                            Day {dayNumber}
                         </button>
                     );
                 })}
             </div>
 
             <h4>
-                Day {day}: {workout.name}
+                Day {day}: {workout?.name}
             </h4>
             <div className="meta-info">
-                <strong>Duration:</strong> ~{workout.duration} Minutes &nbsp;|&nbsp;{" "}
-                <strong>Emphasis:</strong> {workout.description}
+                <strong>Duration:</strong>                 ~{workout?.duration} Minutes &nbsp;|&nbsp;{" "}
+                <strong>Description:</strong> {workout?.description}
             </div>
-            {workout.notes && (
+            {workout?.notes && (
                 <div className="notes">
                     <span>{workout.notes}</span>
                 </div>
@@ -66,7 +80,7 @@ function WorkoutPage({
                 weights={weights}
                 onWeightChange={onWeightChange}
             />
-            {workout.sets?.length > 0 && (
+            {workout && workout.sets.length > 0 && (
                 <button
                     type="button"
                     className="complete-workout-btn"

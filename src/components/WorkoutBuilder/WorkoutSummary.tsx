@@ -1,7 +1,8 @@
 import styles from "./WorkoutBuilder.module.css";
 import { calculateEstimatedDuration } from "./workoutBuilderUtils";
+import type { Workout } from "../../types";
 
-function WorkoutSummary({ workout }) {
+function WorkoutSummary({ workout }: { workout: Workout }) {
     const exerciseCount = workout.sets.reduce((count, set) => count + set.exercises.length, 0);
 
     return (

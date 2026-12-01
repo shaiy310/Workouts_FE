@@ -1,7 +1,8 @@
 import React from "react";
+import type { CalendarEvent } from "../../types";
 
-function ActivityEventItem({ event }) {
-    const getEventData = (event) => {
+function ActivityEventItem({ event }: { event: CalendarEvent }) {
+    const getEventData = (event: CalendarEvent): string => {
         return event.type === "workout"
             ? `${event.workoutName}: ${event.workoutDescription}`
             : `${event.exerciseName}: ${event.prevWeight} kg → ${event.newWeight} kg`;

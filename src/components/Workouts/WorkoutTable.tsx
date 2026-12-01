@@ -6,15 +6,30 @@ import ExerciseNameCell from "./ExerciseNameCell";
 import ExerciseWeightCell from "./ExerciseWeightCell";
 import EndSetRow from "./EndSetRow";
 
-import { inferEquipment } from "/src/utils";
+import { inferEquipment } from "@/utils";
+import type { Exercise, NamedMap, Workout } from "../../types";
 
-function WorkoutTable({ exercises, day, workout, weights, onWeightChange }) {
-    const sets = workout.sets || [];
+interface WorkoutTableProps {
+    exercises: NamedMap<Exercise>;
+    day: number;
+    workout: Workout | undefined;
+    weights: Record<string, number>;
+    onWeightChange: (
+        exerciseName: string,
+        previousWeight: number | undefined,
+        newWeight: number,
+    ) => Promise<void>;
+}
+
+function WorkoutTable({ exercises, day, workout, weights, onWeightChange }: WorkoutTableProps) {
+    const sets = workout?.sets ?? [];
 
     if (sets.length === 0) {
         return (
-            !workout.notes && (
-                <span colSpan="5">No exercises scheduled for today. Enjoy your rest!</span>
+            !workout?.notes && (
+                <tr>
+                    <td colSpan={5}>No exercises scheduled for today. Enjoy your rest!</td>
+                </tr>
             )
         );
     }
@@ -60,7 +75,7 @@ function WorkoutTable({ exercises, day, workout, weights, onWeightChange }) {
                                     index={index}
                                     i={i}
                                     weight={
-                                        weights[exerciseName] ?? exercises[exerciseName]?.weight
+                                        weights[exerciseName] ?? exercises[exerciseName]?.weight ?? 0
                                     }
                                     onWeightChange={onWeightChange}
                                 />

@@ -3,36 +3,41 @@ import React from "react";
 import styles from "./LoginForm.module.css";
 
 import { Link } from "react-router-dom";
+import { isAxiosError } from "axios";
 
-function LoginForm({ login }) {
-    const userInput = React.useRef();
-    const errRef = React.useRef();
+function LoginForm({ login }: { login: (username: string, password: string) => Promise<void> }) {
+    const userInput = React.useRef<HTMLInputElement>(null);
+    const errRef = React.useRef<HTMLParagraphElement>(null);
     const [username, setUsername] = React.useState("");
     const [password, setPassword] = React.useState("");
     const [errorMessage, setErrorMessage] = React.useState("");
     const [isSubmitting, setIsSubmitting] = React.useState(false);
 
     React.useEffect(() => {
-        userInput.current.focus();
+        userInput.current?.focus();
     }, []);
 
-    const handleSubmit = async (e) => {
+    const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>): Promise<void> => {
         e.preventDefault();
-        setErrorMessage(null);
+        setErrorMessage("");
         setIsSubmitting(true);
 
         try {
             await login(username, password);
-        } catch (err) {
-            if (!err.response) {
+        } catch (err: unknown) {
+            if (!isAxiosError(err) || !err.response) {
                 setErrorMessage("No Server Response.");
                 console.log({ err });
             } else if ([401, 403, 500].includes(err.response?.status)) {
-                setErrorMessage(err.response.data);
+                setErrorMessage(
+                    typeof err.response.data === "string"
+                        ? err.response.data
+                        : "Login failed, try again later.",
+                );
             } else {
                 setErrorMessage("Login failed, try again later.");
             }
-            errRef.current.focus();
+            errRef.current?.focus();
         } finally {
             setIsSubmitting(false);
         }

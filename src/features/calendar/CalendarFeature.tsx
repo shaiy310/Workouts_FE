@@ -5,12 +5,13 @@ import { useAuth } from "../auth/AuthProvider";
 import { getEvents, getResponseMessage } from "../../services/api";
 import { getLocalDateKey } from "../../utils";
 import KineticTextLoader from "../../components/ui/kinetic-text-loader";
+import type { CalendarEvent } from "../../types";
 
 const EVENT_PAGE_SIZE = 50;
 
 export function CalendarFeature() {
     const { auth } = useAuth();
-    const [events, setEvents] = React.useState([]);
+    const [events, setEvents] = React.useState<CalendarEvent[]>([]);
     const [eventsLoading, setEventsLoading] = React.useState(false);
     const [loadError, setLoadError] = React.useState("");
     const [visibleMonth, setVisibleMonth] = React.useState(() => {
@@ -18,12 +19,12 @@ export function CalendarFeature() {
         return new Date(today.getFullYear(), today.getMonth(), 1);
     });
 
-    function moveMonth(offset) {
+    function moveMonth(offset: number): void {
         setVisibleMonth(new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + offset, 1));
     }
 
     const loadEvents = React.useCallback(
-        async (signal) => {
+        async (signal: AbortSignal): Promise<void> => {
             if (!auth?.jwt) {
                 setEvents([]);
                 setEventsLoading(false);

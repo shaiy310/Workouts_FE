@@ -1,4 +1,5 @@
 import React from "react";
+import type { Exercise, WeightHistoryPage } from "../../types";
 
 function WeightChangePopup({
     exercise,
@@ -7,6 +8,13 @@ function WeightChangePopup({
     historyError,
     weightHistoryState,
     onLoadWeightHistory,
+}: {
+    exercise: Exercise;
+    closePopup: () => void;
+    historyLoading: boolean;
+    historyError: string;
+    weightHistoryState: WeightHistoryPage | undefined;
+    onLoadWeightHistory: (exerciseName: string, page?: number) => Promise<void>;
 }) {
     const weightHistory = weightHistoryState?.items ?? [];
 

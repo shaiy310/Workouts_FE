@@ -50,7 +50,7 @@ describe("AuthProvider persistence", () => {
     it("restores saved credentials only after the backend validates them", async () => {
         const credentials = { username: "test-user", jwt: "saved-token" };
         localStorage.setItem("auth", JSON.stringify(credentials));
-        vi.mocked(getUserProfile).mockResolvedValue({ status: 200 });
+        vi.mocked(getUserProfile).mockResolvedValue({ data: {}, status: 200 });
 
         renderAuthControls();
 
@@ -82,7 +82,7 @@ describe("AuthProvider persistence", () => {
             "auth",
             JSON.stringify({ username: "test-user", jwt: "saved-token" }),
         );
-        vi.mocked(getUserProfile).mockResolvedValue({ status: 204 });
+        vi.mocked(getUserProfile).mockResolvedValue({ data: {}, status: 204 });
         vi.spyOn(console, "warn").mockImplementation(() => {});
 
         renderAuthControls();
@@ -112,7 +112,9 @@ describe("AuthProvider persistence", () => {
     });
 
     it("does not let stale validation clear credentials from a newer login", async () => {
-        let rejectValidation;
+        let rejectValidation: (reason?: unknown) => void = () => {
+            throw new Error("Validation rejection was not configured.");
+        };
         vi.mocked(getUserProfile).mockReturnValue(
             new Promise((resolve, reject) => {
                 rejectValidation = reject;

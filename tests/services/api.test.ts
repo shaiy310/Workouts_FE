@@ -23,7 +23,7 @@ describe("getEvents", () => {
             eventType: "weight",
             page: 0,
             size: 20,
-        };
+        } as const;
         await expect(getEvents("test-jwt", filters, signal)).resolves.toBe(response);
 
         expect(axiosInstance.get).toHaveBeenCalledWith("/api/events", {

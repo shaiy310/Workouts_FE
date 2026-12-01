@@ -2,7 +2,7 @@ import React from "react";
 
 import styles from "./WorkoutBuilder.module.css";
 
-import { sortObjectsByName } from "/src/utils";
+import { sortObjectsByName } from "@/utils";
 import ObjectDirectoryList from "../Shared/ObjectDirectoryList";
 import { exportAsJsonFile } from "../../utils";
 import PageHeader from "../Shared/PageHeader";
@@ -14,8 +14,21 @@ import {
 } from "./workoutBuilderUtils";
 import { getResponseMessage } from "../../services/api";
 import { useNotification } from "../Shared/Notification";
+import type { Exercise, NamedMap, Workout } from "../../types";
 
-function WorkoutBuilderPage({ workouts, exercises, createWorkout, deleteWorkout }) {
+interface WorkoutBuilderPageProps {
+    workouts: NamedMap<Workout>;
+    exercises: NamedMap<Exercise>;
+    createWorkout: (workout: Workout) => Promise<unknown>;
+    deleteWorkout: (workoutName: string) => void;
+}
+
+function WorkoutBuilderPage({
+    workouts,
+    exercises,
+    createWorkout,
+    deleteWorkout,
+}: WorkoutBuilderPageProps) {
     const sortedWorkouts = React.useMemo(() => sortObjectsByName(workouts), [workouts]);
     const [workout, setWorkout] = React.useState(() => createWorkoutDraft(sortedWorkouts[0]));
     const [isCreatingNew, setIsCreatingNew] = React.useState(false);

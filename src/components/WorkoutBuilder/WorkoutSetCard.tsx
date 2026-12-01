@@ -1,7 +1,16 @@
 import styles from "./WorkoutBuilder.module.css";
 import WorkoutExerciseList from "./WorkoutExerciseList";
+import type { Exercise, NamedMap, WorkoutSet } from "../../types";
 
-function WorkoutSetCard({ exercises, set, index, onChange, onRemove }) {
+interface WorkoutSetCardProps {
+    exercises: NamedMap<Exercise>;
+    set: WorkoutSet;
+    index: number;
+    onChange: (set: WorkoutSet) => void;
+    onRemove: () => void;
+}
+
+function WorkoutSetCard({ exercises, set, index, onChange, onRemove }: WorkoutSetCardProps) {
     return (
         <article className={styles.setItem}>
             <div className={styles.setItemHeader}>

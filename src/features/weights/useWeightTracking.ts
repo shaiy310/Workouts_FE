@@ -1,8 +1,9 @@
 import React from 'react';
 
 import { getLocalDateKey } from '../../utils';
+import type { WeightEvent } from "../../types";
 
-function readStoredValue(key, fallback) {
+function readStoredValue<T>(key: string, fallback: T): T {
   if (typeof window === 'undefined') return fallback;
 
   const storedValue = window.localStorage.getItem(key);
@@ -16,8 +17,14 @@ function readStoredValue(key, fallback) {
   }
 }
 
-export function useWeightTracking({ setEvents }, storageKey = 'workout-planner-weights', initialValue = {}) {
-  const [weights, setWeights] = React.useState(() => readStoredValue(storageKey, initialValue));
+export function useWeightTracking(
+  { setEvents }: { setEvents: React.Dispatch<React.SetStateAction<WeightEvent[]>> },
+  storageKey = 'workout-planner-weights',
+  initialValue: Record<string, number> = {},
+) {
+  const [weights, setWeights] = React.useState<Record<string, number>>(() =>
+    readStoredValue(storageKey, initialValue),
+  );
 
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -25,7 +32,7 @@ export function useWeightTracking({ setEvents }, storageKey = 'workout-planner-w
     }
   }, [weights, storageKey]);
 
-  const recordWeightChange = React.useCallback((exerciseName, previousWeight, newWeight) => {
+  const recordWeightChange = React.useCallback((exerciseName: string, prevWeight: number, newWeight: number) => {
     setWeights((currentWeights) => ({
       ...currentWeights,
       [exerciseName]: newWeight,
@@ -35,12 +42,12 @@ export function useWeightTracking({ setEvents }, storageKey = 'workout-planner-w
     const eventId = `${Date.now()}-${Math.random()}`;
 
     setEvents((currentEvents) => {
-      const isSameDayExerciseEvent = (event) =>
+      const isSameDayExerciseEvent = (event: WeightEvent) =>
         event.type === 'weight' && event.date === date && event.exerciseName === exerciseName;
       const existingEvent = currentEvents.find(isSameDayExerciseEvent);
 
       if (!existingEvent) {
-        if (previousWeight === newWeight) return currentEvents;
+        if (prevWeight === newWeight) return currentEvents;
 
         return [
           ...currentEvents,
@@ -49,13 +56,13 @@ export function useWeightTracking({ setEvents }, storageKey = 'workout-planner-w
             type: 'weight',
             date,
             exerciseName,
-            previousWeight,
+            prevWeight,
             newWeight,
           },
         ];
       }
 
-      if (existingEvent.previousWeight === newWeight) {
+      if (existingEvent.prevWeight === newWeight) {
         return currentEvents.filter((event) => !isSameDayExerciseEvent(event));
       }
 
@@ -69,7 +76,7 @@ export function useWeightTracking({ setEvents }, storageKey = 'workout-planner-w
         }
 
         return updatedEvents;
-      }, []);
+      }, [] as WeightEvent[]);
     });
   }, [setEvents]);
 

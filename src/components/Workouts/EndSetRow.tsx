@@ -2,10 +2,18 @@ import React from 'react';
 
 import './EndSetRow.css';
 
-function EndSetRow({ setNumTotal, restTime, rowColor }) {
+function EndSetRow({
+    setNumTotal,
+    restTime,
+    rowColor,
+}: {
+    setNumTotal?: number;
+    restTime: number;
+    rowColor: string;
+}) {
     const [setNum, setSetNum] = React.useState(setNumTotal || 3);
     const [rest, setRest] = React.useState(Number(restTime) || 60);
-    const timerId = React.useRef(null);
+    const timerId = React.useRef<ReturnType<typeof setInterval> | null>(null);
 
     React.useEffect(() => {
         return () => {
@@ -16,18 +24,18 @@ function EndSetRow({ setNumTotal, restTime, rowColor }) {
         };
     }, []);
 
-    function handleStartRest() {
+    function handleStartRest(): void {
         if (timerId.current || setNum <= 0) return;
 
         let remaining = rest;
-        setSetNum((prevSetNum) => prevSetNum > 0 ? prevSetNum - 1 : setNumTotal);
+        setSetNum((prevSetNum) => (prevSetNum > 0 ? prevSetNum - 1 : (setNumTotal ?? 3)));
 
         timerId.current = setInterval(function () {
             remaining -= 1;
             setRest(remaining);
 
             if (remaining <= 0) {
-                clearInterval(timerId.current);
+                if (timerId.current !== null) clearInterval(timerId.current);
                 timerId.current = null;
                 setRest(rest);
                 buzzRestTimer();
@@ -55,10 +63,13 @@ function buzzRestTimer() {
         navigator.vibrate(Array(clickCount * 2).fill(250));
     }
 
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContext) return;
+    const windowWithWebkitAudio = window as Window & {
+        webkitAudioContext?: typeof AudioContext;
+    };
+    const AudioContextConstructor = window.AudioContext || windowWithWebkitAudio.webkitAudioContext;
+    if (!AudioContextConstructor) return;
 
-    const context = new AudioContext();
+    const context = new AudioContextConstructor();
     for (let click = 0; click < clickCount; click += 1) {
         const startTime = context.currentTime + (click - (0.5 * (click % 2))) * clickInterval / 1000;
         const oscillator = context.createOscillator();
