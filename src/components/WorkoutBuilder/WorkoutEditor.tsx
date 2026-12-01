@@ -4,7 +4,6 @@ import WorkoutSetList from "./WorkoutSetList";
 import WorkoutSummary from "./WorkoutSummary";
 import WorkoutTable from "../Workouts/WorkoutTable";
 import type { Exercise, NamedMap, Workout, WorkoutSet } from "../../types";
-import { useWeightTracking } from "@/features/weights/useWeightTracking";
 import { useAppState } from "@/features/app/AppStateProvider";
 
 interface WorkoutEditorProps {

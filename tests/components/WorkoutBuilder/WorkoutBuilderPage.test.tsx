@@ -4,6 +4,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import WorkoutBuilderPage from "../../../src/components/WorkoutBuilder/WorkoutBuilderPage";
 import { NotificationProvider } from "../../../src/components/Shared/Notification";
 
+vi.mock("@/features/app/AppStateProvider", () => ({
+    useAppState: () => ({ weights: {} }),
+}));
+
 afterEach(cleanup);
 
 describe("WorkoutBuilderPage save errors", () => {

@@ -1,12 +1,12 @@
 import React from "react";
 import styles from "./WorkoutBuilder.module.css";
 import { sortObjectsByName } from "@/utils";
-import { Options } from "../Shared/Options";
 import WorkoutExerciseRow from "./WorkoutExerciseRow";
+import ExercisePicker from "./ExercisePicker";
 import { createEditorKey } from "./workoutBuilderUtils";
 import type { Exercise, ExercisePrescription, NamedMap } from "@/types";
 
-const EMPTY_EXERCISE = "Select exercise";
+type SelectionTarget = { type: "add" } | { type: "replace"; index: number };
 
 interface WorkoutExerciseListProps {
     exercises: NamedMap<Exercise>;
@@ -16,6 +16,7 @@ interface WorkoutExerciseListProps {
 
 function WorkoutExerciseList({ exercises, selectedExercises, onChange }: WorkoutExerciseListProps) {
     const sortedExercises = React.useMemo(() => sortObjectsByName(exercises), [exercises]);
+    const [selectionTarget, setSelectionTarget] = React.useState<SelectionTarget | null>(null);
 
     function updateExercise(index: number, nextExercise: ExercisePrescription) {
         onChange(
@@ -29,9 +30,23 @@ function WorkoutExerciseList({ exercises, selectedExercises, onChange }: Workout
         onChange(selectedExercises.filter((_, exerciseIndex) => exerciseIndex !== index));
     }
 
-    function addExercise(name: string) {
-        if (name === EMPTY_EXERCISE) return;
-        onChange([...selectedExercises, { editorKey: createEditorKey(), name, reps: 12 }]);
+    function selectExercise(exercise: Exercise) {
+        if (!selectionTarget) return;
+        if (selectionTarget.type === "add") {
+            onChange([
+                ...selectedExercises,
+                { editorKey: createEditorKey(), name: exercise.name, reps: 12 },
+            ]);
+        } else {
+            onChange(
+                selectedExercises.map((selectedExercise, index) =>
+                    index === selectionTarget.index
+                        ? { ...selectedExercise, name: exercise.name }
+                        : selectedExercise,
+                ),
+            );
+        }
+        setSelectionTarget(null);
     }
 
     return (
@@ -41,22 +56,26 @@ function WorkoutExerciseList({ exercises, selectedExercises, onChange }: Workout
                 <WorkoutExerciseRow
                     key={exercise.editorKey}
                     exercise={exercise}
-                    exerciseOptions={sortedExercises}
                     onChange={(nextExercise) => updateExercise(index, nextExercise)}
                     onRemove={() => removeExercise(index)}
+                    onChangeExercise={() => setSelectionTarget({ type: "replace", index })}
                 />
             ))}
-            <select
-                className={styles.exerciseSelect}
-                value={EMPTY_EXERCISE}
-                aria-label="Add exercise"
-                onChange={(event) => addExercise(event.target.value)}
+            <button
+                type="button"
+                className={styles.button + " " + styles.buttonSecondary}
+                onClick={() => setSelectionTarget({ type: "add" })}
             >
-                <option value={EMPTY_EXERCISE} disabled>
-                    Select exercise
-                </option>
-                <Options options={sortedExercises} />
-            </select>
+                Add exercise
+            </button>
+            {selectionTarget && (
+                <ExercisePicker
+                    exercises={sortedExercises}
+                    selectionMode={selectionTarget.type}
+                    onSelect={selectExercise}
+                    onClose={() => setSelectionTarget(null)}
+                />
+            )}
         </div>
     );
 }

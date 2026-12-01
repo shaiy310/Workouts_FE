@@ -1,35 +1,35 @@
 import styles from "./WorkoutBuilder.module.css";
-import { Options } from "../Shared/Options";
-import type { Exercise, ExercisePrescription } from "../../types";
+import type { ExercisePrescription } from "../../types";
 
 interface WorkoutExerciseRowProps {
     exercise: ExercisePrescription;
-    exerciseOptions: Exercise[];
     onChange: (exercise: ExercisePrescription) => void;
     onRemove: () => void;
+    onChangeExercise: () => void;
 }
 
 function WorkoutExerciseRow({
     exercise,
-    exerciseOptions,
     onChange,
     onRemove,
+    onChangeExercise,
 }: WorkoutExerciseRowProps) {
     return (
         <div className={styles.exerciseField}>
-            <label>
+            <div className={styles.exerciseNameField}>
                 <span>Name</span>
-                <select
-                    className={styles.exerciseSelect}
-                    value={exercise.name}
-                    onChange={(event) => onChange({ ...exercise, name: event.target.value })}
-                >
-                    <option value="Select exercise" disabled>
-                        Select exercise
-                    </option>
-                    <Options options={exerciseOptions} />
-                </select>
-            </label>
+                <strong>{exercise.name}</strong>
+                
+                    <button
+                        type="button"
+                        className={styles.button + " " + styles.buttonSecondary}
+                        onClick={onChangeExercise}
+                        aria-label={`Change ${exercise.name}`}
+                    >
+                        Change
+                    </button>
+                
+            </div>
             <label>
                 <span>Reps</span>
                 <input
