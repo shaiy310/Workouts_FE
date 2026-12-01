@@ -12,6 +12,10 @@
   align-items: start;
 }
 
+.layoutEditing {
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 250px);
+}
+
 .content,
 .summary {
   display: flex;
@@ -85,6 +89,33 @@
   display: flex;
   justify-content: space-between;
   gap: 0.5rem;
+}
+
+.editorActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.readOnlyDetails {
+  display: grid;
+  grid-template-columns: minmax(6rem, auto) 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.readOnlyDetails dt {
+  font-weight: 600;
+}
+
+.readOnlyDetails dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.readOnlyTable :global(.workoutTable) {
+  width: 100%;
+  margin: 0;
 }
 
 .card h2,

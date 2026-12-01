@@ -73,7 +73,7 @@ export const getWeightEventSummary = (
     });
 
 export const createWorkout = (workout: Workout, jwt: string) =>
-    axios.post("/api/workouts/create", workout, authConfig(jwt));
+    axios.post("/api/workouts", workout, authConfig(jwt));
 
 export const updateWorkout = (workoutId: string | number, workout: Workout, jwt: string) =>
     axios.put(`/api/workouts/${encodeURIComponent(workoutId)}`, workout, authConfig(jwt));

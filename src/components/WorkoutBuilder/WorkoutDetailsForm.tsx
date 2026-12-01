@@ -4,38 +4,12 @@ interface WorkoutDetailsFormProps {
     name: string;
     description?: string;
     onFieldChange: (field: "name" | "description", value: string) => void;
-    onDelete: () => void;
-    onSave: () => void;
 }
 
-function WorkoutDetailsForm({
-    name,
-    description,
-    onFieldChange,
-    onDelete,
-    onSave,
-}: WorkoutDetailsFormProps) {
+function WorkoutDetailsForm({ name, description, onFieldChange }: WorkoutDetailsFormProps) {
     return (
         <div className={styles.card}>
-            <div className={styles.cardHeader}>
-                <h2>Workout details</h2>
-                <div className={styles.cardHeaderButtons}>
-                    <button
-                        type="button"
-                        className={styles.button + " " + styles.buttonDanger}
-                        onClick={onDelete}
-                    >
-                        Delete
-                    </button>
-                    <button
-                        type="button"
-                        className={styles.button + " " + styles.buttonPrimary}
-                        onClick={onSave}
-                    >
-                        Save
-                    </button>
-                </div>
-            </div>
+            <h2>Workout details</h2>
 
             <div className={styles.cardFieldGroup}>
                 <label className={styles.cardField}>

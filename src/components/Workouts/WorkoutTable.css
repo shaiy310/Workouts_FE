@@ -18,14 +18,9 @@
 .workoutTable td {
   padding: 10px 12px;
   border: 1px solid var(--border-color);
+  color: var(--text-color);
   text-align: center;
   vertical-align: text-bottom;
-}
-
-.highlight-day {
-  font-weight: bold;
-  color: var(--primary-color);
-  white-space: nowrap;
 }
 
 .order-col {

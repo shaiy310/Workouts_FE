@@ -6,6 +6,7 @@ import ExerciseNameCell from "./ExerciseNameCell";
 import ExerciseWeightCell from "./ExerciseWeightCell";
 import EndSetRow from "./EndSetRow";
 
+import { weightOptions } from "@/constants";
 import { inferEquipment } from "@/utils";
 import type { Exercise, NamedMap, Workout } from "../../types";
 
@@ -14,22 +15,35 @@ interface WorkoutTableProps {
     day: number;
     workout: Workout | undefined;
     weights: Record<string, number>;
+}
+
+type InteractiveWorkoutTableProps = WorkoutTableProps & {
+    readOnly?: false;
     onWeightChange: (
         exerciseName: string,
         previousWeight: number | undefined,
         newWeight: number,
     ) => Promise<void>;
-}
+};
 
-function WorkoutTable({ exercises, day, workout, weights, onWeightChange }: WorkoutTableProps) {
+type ReadOnlyWorkoutTableProps = WorkoutTableProps & {
+    readOnly: true;
+    onWeightChange?: never;
+};
+
+type Props = InteractiveWorkoutTableProps | ReadOnlyWorkoutTableProps;
+
+function WorkoutTable(props: Props) {
+    const { exercises, day, workout, weights } = props;
+    const readOnly = props.readOnly === true;
     const sets = workout?.sets ?? [];
 
-    if (sets.length === 0) {
+    if (sets.length === 0 && !readOnly) {
         return (
             !workout?.notes && (
-                <tr>
-                    <td colSpan={5}>No exercises scheduled for today. Enjoy your rest!</td>
-                </tr>
+                <span className="workout-table-empty-state">
+                    No exercises scheduled for today. Enjoy your rest!
+                </span>
             )
         );
     }
@@ -48,48 +62,73 @@ function WorkoutTable({ exercises, day, workout, weights, onWeightChange }: Work
             <tbody>
                 {sets.map((setGroup, index) => {
                     const rowColor = `hsl(${index * 25}, ${setGroup.exercises.length * 50}%, 80%)`;
-                    let groupRows = setGroup.exercises.map(({ name: exerciseName, reps }, i) => {
-                        const equipment =
-                            exercises[exerciseName]?.equipment || inferEquipment(exerciseName);
-                        return (
-                            <tr
-                                key={`${day}-${index}-${i}`}
-                                className="exercise"
-                                style={{
-                                    backgroundColor: rowColor,
-                                }}
-                            >
-                                <td className="order-col">
-                                    {index + 1}-{i + 1}
-                                </td>
-                                <ExerciseNameCell
-                                    exercises={exercises}
-                                    exerciseName={exerciseName}
-                                />
-                                <td>{equipment}</td>
-                                <td>Reps: {reps}</td>
+                    const groupRows = setGroup.exercises.map(
+                        ({ name: exerciseName, reps }, i) => {
+                            const equipment = exercises[exerciseName]?.equipment;
+                            const options = weightOptions[equipment] || weightOptions.BODYWEIGHT;
+                            const weight = weights[exerciseName] ??
+                                    exercises[exerciseName]?.weight ??
+                                    0;
+                            return (
+                                <tr
+                                    key={`${day}-${index}-${i}`}
+                                    className="exercise"
+                                    style={{ backgroundColor: rowColor }}
+                                >
+                                    <td className="order-col">
+                                        {index + 1}-{i + 1}
+                                    </td>
+                                    <ExerciseNameCell
+                                        exercises={exercises}
+                                        exerciseName={exerciseName}
+                                    />
+                                    <td>{equipment}</td>
+                                    <td>Reps: {reps}</td>
+                                    {readOnly ? (
+                                        <td className="weight-cell">
+                                            <span className="wt-value">
+                                                {weight}
+                                                {options[0] === "BW" ? "" : " Kg"}
+                                            </span>
+                                        </td>
+                                    ) : (
+                                        <ExerciseWeightCell
+                                            exerciseName={exerciseName}
+                                            equipment={equipment}
+                                            index={index}
+                                            i={i}
+                                            weight={weight}
+                                            onWeightChange={props.onWeightChange}
+                                        />
+                                    )}
+                                </tr>
+                            );
+                        },
+                    );
 
-                                <ExerciseWeightCell
-                                    exerciseName={exerciseName}
-                                    equipment={equipment}
-                                    index={index}
-                                    i={i}
-                                    weight={
-                                        weights[exerciseName] ?? exercises[exerciseName]?.weight ?? 0
-                                    }
-                                    onWeightChange={onWeightChange}
-                                />
-                            </tr>
-                        );
-                    });
                     return [
                         ...groupRows,
-                        <EndSetRow
-                            key={`${day}-${index}-rest`}
-                            setNumTotal={setGroup.setNumber}
-                            restTime={setGroup.rest}
-                            rowColor={rowColor}
-                        />,
+                        readOnly ? (
+                            <tr
+                                key={`${day}-${index}-rest`}
+                                className="rest-row"
+                                style={{ backgroundColor: rowColor }}
+                            >
+                                <td colSpan={5} className="rest-cell">
+                                    {setGroup.rest} seconds rest
+                                    <span className="set-num-value">
+                                        {setGroup.num ?? setGroup.setNumber ?? 3} sets
+                                    </span>
+                                </td>
+                            </tr>
+                        ) : (
+                            <EndSetRow
+                                key={`${day}-${index}-rest`}
+                                setNumTotal={setGroup.setNumber ?? setGroup.num}
+                                restTime={setGroup.rest}
+                                rowColor={rowColor}
+                            />
+                        ),
                     ];
                 })}
             </tbody>

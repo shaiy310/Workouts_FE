@@ -32,6 +32,24 @@ export function createWorkoutDraft(workout: Partial<Workout> = {}): Workout {
     };
 }
 
+export function createWorkoutCopy(workout: Workout, existingWorkouts: Workout[]): Workout {
+    const existingNames = new Set(
+        existingWorkouts.map((existingWorkout) => existingWorkout.name.toLocaleLowerCase()),
+    );
+    existingNames.add(workout.name.toLocaleLowerCase());
+
+    const baseName = `${workout.name}_copy`;
+    let copyName = baseName;
+    let suffix = 2;
+    while (existingNames.has(copyName.toLocaleLowerCase())) {
+        copyName = `${baseName} ${suffix}`;
+        suffix += 1;
+    }
+
+    const { id: _id, workoutId: _workoutId, editorKey: _editorKey, ...workoutFields } = workout;
+    return createWorkoutDraft({ ...workoutFields, name: copyName });
+}
+
 export function serializeWorkoutDraft(workout: Workout): SerializedWorkout {
     const { sets, editorKey: _editorKey, ...workoutFields } = workout;
     return {

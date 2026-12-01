@@ -17,7 +17,7 @@ function SelectedDayEvents({ dateLabel, events }: { dateLabel: string; events: C
             ) : (
                 <ul className="event-list">
                     {events.map((event) => (
-                        <ActivityEventItem event={event} />
+                        <ActivityEventItem key={event.id} event={event} />
                     ))}
                 </ul>
             )}

@@ -32,7 +32,6 @@ function WorkoutPage({
     const [day, setCurrentDay] = React.useState<number>(new Date().getDay() + 1 || 1);
 
     const workout = workouts[workoutByday[day]];
-    const today = getLocalDateKey();
     const workoutAlreadyLogged = false; // TODO: fix
 
     return (
@@ -75,9 +74,9 @@ function WorkoutPage({
             )}
             <WorkoutTable
                 exercises={exercises}
+                weights={weights}
                 day={day}
                 workout={workout}
-                weights={weights}
                 onWeightChange={onWeightChange}
             />
             {workout && workout.sets.length > 0 && (
