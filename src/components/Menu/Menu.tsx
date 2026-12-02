@@ -25,13 +25,15 @@ function Menu() {
                 {isSidebarOpen ? "✕" : "☰"}
             </button>
             {isSidebarOpen && (
-                <div className="sidebar-header">
-                    <p className="app-eyebrow">YOUR TRAINING SPACE</p>
-                    <Link to="/" onClick={closeSidebarOnMobile}>
-                        <h1>Workout Planner</h1>
-                    </Link>
+                <>
+                    <div className="sidebar-header">
+                        <p className="app-eyebrow">YOUR TRAINING SPACE</p>
+                        <Link to="/" onClick={closeSidebarOnMobile}>
+                            <h1>Workout Planner</h1>
+                        </Link>
+                    </div>
                     {auth?.username ? `Hello ${auth.username}` : ""}
-                </div>
+                </>
             )}
             <nav className="app-navigation" aria-label="Main navigation">
                 <NavLink to="/login" onClick={closeSidebarOnMobile}>

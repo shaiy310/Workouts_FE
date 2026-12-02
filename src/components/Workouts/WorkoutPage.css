@@ -10,27 +10,28 @@
 
 .tab-btn {
   background: transparent;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--surface-action-secondary-border-color);
   padding: 8px 12px;
   border-radius: 6px;
   cursor: pointer;
   font-weight: 600;
-  color: var(--primary-color);
+  color: var(--secondary-color);
 }
 
 .tab-btn:hover {
-  background-color: #f1f5f9;
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
 }
 
 .tab-btn.active {
-  background-color: var(--accent-color);
-  color: #fff;
+  background-color: var(--surface-action-primary-bg);
+  color: var(--surface-action-primary-text-color);
   border-color: var(--accent-color);
   box-shadow: 0 2px 6px rgba(43, 108, 176, 0.18);
 }
 
 .meta-info {
-  background-color: #edf2f7;
+  background-color: var(--surface-card-inset-bg);
   border-left: 4px solid var(--accent-color);
   padding: 8px 14px;
   margin-bottom: 12px;
@@ -41,7 +42,7 @@
 .notes {
   padding: 10px 12px;
   border-left: 3px solid var(--accent-color);
-  color: #475569;
+  color: var(--surface-card-text-color);
 }
 
 .complete-workout-btn {
@@ -49,7 +50,7 @@
   border-radius: 8px;
   padding: 11px 16px;
   background: #16845b;
-  color: #fff;
+  color: var(--surface-card-text-color);
   font: inherit;
   font-weight: 700;
   cursor: pointer;

@@ -61,7 +61,7 @@ function WorkoutTable(props: Props) {
             </thead>
             <tbody>
                 {sets.map((setGroup, index) => {
-                    const rowColor = `hsl(${index * 25}, ${setGroup.exercises.length * 50}%, 80%)`;
+                    const rowColor = `hsl(${170 + index * 25}, ${setGroup.exercises.length * 60}%, 25%)`;
                     const groupRows = setGroup.exercises.map(
                         ({ name: exerciseName, reps }, i) => {
                             const equipment = exercises[exerciseName]?.equipment;

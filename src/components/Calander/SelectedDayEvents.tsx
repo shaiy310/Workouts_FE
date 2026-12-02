@@ -1,10 +1,11 @@
 import React from "react";
 import ActivityEventItem from "./ActivityEventItem";
 import type { CalendarEvent } from "../../types";
+import { cn } from "@/lib/utils";
 
 function SelectedDayEvents({ dateLabel, events }: { dateLabel: string; events: CalendarEvent[] }) {
     return (
-        <aside className="calendar-events" aria-live="polite">
+        <aside className={cn("card", "calendar-events")} aria-live="polite">
             <h3>{dateLabel}</h3>
             {events.length === 0 ? (
                 <div className="calendar-empty-state">

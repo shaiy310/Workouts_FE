@@ -1,6 +1,7 @@
 .workoutTable {
   width: 80%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   margin: 10px;
   font-size: 13.5px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
@@ -8,16 +9,15 @@
 
 .workoutTable th {
   padding: 10px 12px;
-  border: 1px solid var(--accent-color);
+  border-bottom: 3px double var(--surface-card-inset-border-color);
   text-align: center;
-  background-color: var(--accent-color);
-  color: #ffffff;
+  background-color: var(--surface-card-inset-bg);
+  color: var(--surface-card-text-color);
   font-weight: 600;
 }
 
 .workoutTable td {
   padding: 10px 12px;
-  border: 1px solid var(--border-color);
   color: var(--text-color);
   text-align: center;
   vertical-align: text-bottom;

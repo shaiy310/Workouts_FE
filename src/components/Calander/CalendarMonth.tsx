@@ -1,6 +1,7 @@
 import React from "react";
 import { getLocalDateKey } from "@/utils";
 import type { CalendarEvent } from "../../types";
+import { cn } from "@/lib/utils";
 
 const weekdayLabels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -28,7 +29,7 @@ function CalendarMonth({
         year: "numeric",
     });
     return (
-        <div className="calendar-card">
+        <div className={cn("card", "calendar-card")}>
             <div className="calendar-month-controls" aria-label="Calendar month controls">
                 <button type="button" onClick={() => moveMonth(-1)} aria-label="Previous month">
                     ‹

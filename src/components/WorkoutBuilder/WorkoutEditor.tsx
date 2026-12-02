@@ -5,6 +5,7 @@ import WorkoutSummary from "./WorkoutSummary";
 import WorkoutTable from "../Workouts/WorkoutTable";
 import type { Exercise, NamedMap, Workout, WorkoutSet } from "../../types";
 import { useAppState } from "@/features/app/AppStateProvider";
+import { cn } from "@/lib/utils";
 
 interface WorkoutEditorProps {
     workout: Workout;
@@ -115,7 +116,7 @@ function WorkoutEditor({
                     </>
                 ) : (
                     <>
-                        <div className={styles.card}>
+                        <section className={cn("card", styles.wbSection)}>
                             <h2>Workout details</h2>
                             <dl className={styles.readOnlyDetails}>
                                 <dt>Name</dt>
@@ -123,8 +124,8 @@ function WorkoutEditor({
                                 <dt>Description</dt>
                                 <dd>{workout.description || "No description"}</dd>
                             </dl>
-                        </div>
-                        <div className={`${styles.card} ${styles.readOnlyTable}`}>
+                        </section>
+                        <section className={cn("card", styles.wbSection, styles.readOnlyTable)}>
                             <h2>Sets</h2>
                             <WorkoutTable
                                 exercises={exercises}
@@ -133,7 +134,7 @@ function WorkoutEditor({
                                 workout={workout}
                                 readOnly
                             />
-                        </div>
+                        </section>
                     </>
                 )}
             </section>

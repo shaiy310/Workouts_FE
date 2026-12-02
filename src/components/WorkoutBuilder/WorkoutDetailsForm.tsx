@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import styles from "./WorkoutBuilder.module.css";
 
 interface WorkoutDetailsFormProps {
@@ -8,7 +9,7 @@ interface WorkoutDetailsFormProps {
 
 function WorkoutDetailsForm({ name, description, onFieldChange }: WorkoutDetailsFormProps) {
     return (
-        <div className={styles.card}>
+        <section className={cn("card", styles.wbSection)}>
             <h2>Workout details</h2>
 
             <div className={styles.cardFieldGroup}>
@@ -32,7 +33,7 @@ function WorkoutDetailsForm({ name, description, onFieldChange }: WorkoutDetails
                     />
                 </label>
             </div>
-        </div>
+        </section>
     );
 }
 

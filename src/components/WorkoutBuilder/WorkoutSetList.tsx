@@ -2,6 +2,7 @@ import styles from "./WorkoutBuilder.module.css";
 import WorkoutSetCard from "./WorkoutSetCard";
 import { createEditorKey } from "./workoutBuilderUtils";
 import type { Exercise, NamedMap, WorkoutSet } from "../../types";
+import { cn } from "@/lib/utils";
 
 interface WorkoutSetListProps {
     sets: WorkoutSet[];
@@ -23,7 +24,7 @@ function WorkoutSetList({ sets, exercises, onChange }: WorkoutSetListProps) {
     }
 
     return (
-        <div className={styles.card}>
+        <section className={cn("card", styles.wbSection)}>
             <div className={styles.cardHeader}>
                 <h2>Sets</h2>
                 <button
@@ -47,7 +48,7 @@ function WorkoutSetList({ sets, exercises, onChange }: WorkoutSetListProps) {
                     />
                 ))}
             </div>
-        </div>
+        </section>
     );
 }
 

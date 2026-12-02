@@ -13,7 +13,7 @@ function App() {
     return (
         <AuthProvider>
             <NotificationProvider>
-                <LightLines className="app-background" />
+                <LightLines className="app-background" gradientFrom="var(--backdrop-start)" gradientTo="var(--backdrop-end)"/>
                 <div className="app-shell">
                     <Menu />
 

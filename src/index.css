@@ -2,58 +2,82 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 
 :root {
-  --dark-slate-grey: #335c67ff;
+  --backdrop-start: #2462f6;
+  --backdrop-end: #5999f8;
+  --dark-slate-grey: #335c67;
+  --deep-slate-grey: #1b3238;
   --sea-glass: #e3eeee;
-  --honey-bronze: #e09f3eff;
-  --tomato-jam: #cc3e40ff;
-  --deep-crimson: #901317ff;
+  --honey-bronze: #e09f3e;
 
-  --primary-color: var(--dark-slate-grey);
+  --backdrop-start: #0d1b36;
+  --backdrop-end: #162d59;
+  --dark-slate-grey: #26464f;
+  --deep-slate-grey: #16282d;
+  --slate-teal-elevated: #335c67;
+  --sea-glass: #e3eeee;
+  --honey-bronze: #e09f3e;
+
+  --tomato-jam: #cc3e40;
+  --deep-crimson: #901317;
+
   --accent-color: var(--honey-bronze);
-  --border-color: var(--honey-bronze);
-  --text-color: #2d3748;
-  --page-header-text-color: var(--sea-glass);
-  --page-header-primary-bg: var(--honey-bronze);
-  --page-header-primary-text: var(--dark-slate-grey);
-  --page-header-primary-border: var(--dark-slate-grey);
-  --page-header-primary-fill: var(--dark-slate-grey);
-  --page-header-primary-active-text: var(--honey-bronze);
-  --page-header-secondary-bg: var(--dark-slate-grey);
-  --page-header-secondary-text: var(--sea-glass);
-  --page-header-secondary-border: var(--sea-glass);
-  --page-header-secondary-fill: var(--sea-glass);
-  --page-header-secondary-active-text: var(--dark-slate-grey);
+  --secondary-color: var(--sea-glass);
+  --primary-color: var(--dark-slate-grey);
+  --danger-color: var(--deep-crimson);
+  --danger-color-hover: var(--tomato-jam);
 
-  --surface-card-bg: var(--dark-slate-grey);
-  --surface-card-inset-bg: color-mix(in srgb, var(--dark-slate-grey) 78%, white);
-  --surface-card-text-color: var(--sea-glass);
-  --surface-card-border-color: var(--honey-bronze);
-  --surface-card-inset-border-color: color-mix(in srgb, var(--honey-bronze) 55%, transparent);
-  --surface-card-divider-color: color-mix(in srgb, var(--sea-glass) 28%, transparent);
-  --surface-card-shadow: 0 4px 14px color-mix(in srgb, var(--dark-slate-grey) 30%, transparent);
-  --surface-card-elevated-shadow: 0 18px 50px
-    color-mix(in srgb, var(--dark-slate-grey) 45%, transparent);
-  --surface-muted-text-color: color-mix(in srgb, var(--sea-glass) 78%, transparent);
-  --surface-overlay-bg: rgba(15, 23, 42, 0.48);
+  --page-bg: transparent;
+  --text-color: #f4f8fb;
+  --backdrop-scrim: color-mix(in srgb, #0f2557 38%, transparent);
+  --surface-subtle-highlight: color-mix(in srgb, var(--secondary-color) 12%, transparent);
 
-  --surface-field-bg: var(--sea-glass);
-  --surface-field-text-color: var(--dark-slate-grey);
-  --surface-field-border-color: var(--honey-bronze);
-  --surface-hover-bg: color-mix(in srgb, var(--dark-slate-grey) 68%, var(--honey-bronze));
-  --surface-hover-text-color: var(--sea-glass);
-  --surface-selected-bg: var(--sea-glass);
-  --surface-selected-text-color: var(--dark-slate-grey);
-  --surface-accent-bg: var(--honey-bronze);
-  --surface-accent-text-color: var(--dark-slate-grey);
+  /* Page Header (over the blue gradient) */
+  --page-header-text-color: var(--text-color);
+  --page-header-primary-bg: var(--accent-color);
+  --page-header-primary-text: var(--primary-color);
+  --page-header-primary-border: var(--primary-color);
+  --page-header-primary-fill: var(--primary-color);
+  --page-header-primary-active-text: var(--accent-color);
 
-  --surface-action-primary-bg: var(--sea-glass);
-  --surface-action-primary-text-color: var(--dark-slate-grey);
-  --surface-action-secondary-bg: var(--dark-slate-grey);
-  --surface-action-secondary-text-color: var(--sea-glass);
-  --surface-action-secondary-border-color: var(--honey-bronze);
-  --surface-action-danger-bg: var(--deep-crimson);
-  --surface-action-danger-text-color: var(--sea-glass);
-  --surface-action-danger-hover-bg: var(--tomato-jam);
+  --page-header-secondary-bg: color-mix(in srgb, var(--primary-color) 85%, black);
+  --page-header-secondary-text: var(--secondary-color);
+  --page-header-secondary-border: color-mix(in srgb, var(--secondary-color) 70%, transparent);
+  --page-header-secondary-fill: var(--secondary-color);
+  --page-header-secondary-active-text: var(--primary-color);
+
+  /* Cards & Containers */
+  --surface-card-bg: var(--primary-color);
+  --surface-card-inset-bg: color-mix(in srgb, var(--primary-color) 82%, white);
+  --surface-card-text-color: var(--secondary-color);
+  --surface-card-border-color: color-mix(in srgb, var(--accent-color) 65%, var(--primary-color));
+  --surface-card-inset-border-color: color-mix(in srgb, var(--accent-color) 55%, transparent);
+  --surface-card-divider-color: color-mix(in srgb, var(--secondary-color) 24%, transparent);
+  --surface-card-shadow: 0 6px 18px color-mix(in srgb, #0b193c 35%, transparent);
+  --surface-card-elevated-shadow: 0 18px 50px color-mix(in srgb, #0b193c 50%, transparent);
+  --surface-muted-text-color: color-mix(in srgb, var(--secondary-color) 82%, white);
+  --surface-overlay-bg: rgba(11, 25, 60, 0.55);
+
+  /* Form Fields, Selection & Hover States */
+  --surface-field-bg: var(--secondary-color);
+  --surface-field-text-color: var(--primary-color);
+  --surface-field-border-color: var(--accent-color);
+  --surface-hover-bg: color-mix(in srgb, var(--primary-color) 72%, var(--accent-color));
+  --surface-hover-text-color: var(--text-color);
+  --surface-selected-bg: var(--secondary-color);
+  --surface-selected-text-color: var(--primary-color);
+  --surface-accent-bg: var(--accent-color);
+  --surface-accent-text-color: var(--primary-color);
+
+  /* Actions */
+  --surface-action-primary-bg: var(--accent-color);
+  --surface-action-primary-text-color: var(--primary-color);
+  --surface-action-secondary-bg: color-mix(in srgb, var(--primary-color) 88%, black);
+  --surface-action-secondary-text-color: var(--secondary-color);
+  --surface-action-secondary-border-color: color-mix(in srgb, var(--accent-color) 75%, transparent);
+
+  --surface-action-danger-bg: var(--danger-color);
+  --surface-action-danger-text-color: #ffffff;
+  --surface-action-danger-hover-bg: var(--danger-color-hover);
 }
 
 #root {
@@ -73,7 +97,7 @@ body {
   line-height: 1.5;
   width: 100%;
   padding: 0;
-  background-color: #ffffff;
+  background-color: var(--page-bg);
 }
 
 .overlay {
@@ -111,13 +135,27 @@ body {
 }
 
 .card {
-  padding: 1.25rem;
-  border: 1px solid var(--surface-card-border-color);
-  border-radius: 12px;
   color: var(--surface-card-text-color);
   background: var(--surface-card-bg);
+  border: 1px solid var(--surface-card-border-color);
+  border-radius: 12px;
+
+  padding: 1.25rem;
+
   box-shadow: var(--surface-card-shadow);
   backdrop-filter: blur(24px) saturate(1.4);
+}
+
+.card-inset {
+  color: var(--surface-card-text-color);
+  background: var(--surface-card-inset-bg);
+  border: 2px solid var(--surface-card-inset-border-color);
+  border-radius: 8px;
+
+  padding: 0.8rem;
+
+  /* box-shadow: var(--surface-card-shadow);
+  backdrop-filter: blur(24px) saturate(1.4); */
 }
 
 @media (max-width: 600px) {

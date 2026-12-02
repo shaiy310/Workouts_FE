@@ -1,6 +1,7 @@
 import styles from "./WorkoutBuilder.module.css";
 import WorkoutExerciseList from "./WorkoutExerciseList";
 import type { Exercise, NamedMap, WorkoutSet } from "../../types";
+import { cn } from "@/lib/utils";
 
 interface WorkoutSetCardProps {
     exercises: NamedMap<Exercise>;
@@ -12,7 +13,7 @@ interface WorkoutSetCardProps {
 
 function WorkoutSetCard({ exercises, set, index, onChange, onRemove }: WorkoutSetCardProps) {
     return (
-        <article className={styles.setItem}>
+        <section className={cn("card-inset", styles.setItem)}>
             <div className={styles.setItemHeader}>
                 <h3>Set {index + 1}</h3>
                 <button
@@ -58,7 +59,7 @@ function WorkoutSetCard({ exercises, set, index, onChange, onRemove }: WorkoutSe
                     onChange={(nextExercises) => onChange({ ...set, exercises: nextExercises })}
                 />
             </div>
-        </article>
+        </section>
     );
 }
 

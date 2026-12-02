@@ -1,5 +1,6 @@
 import React from "react";
 import type { CalendarEvent } from "../../types";
+import { cn } from "@/lib/utils";
 
 function ActivityEventItem({ event }: { event: CalendarEvent }) {
     const getEventData = (event: CalendarEvent): string => {
@@ -9,7 +10,7 @@ function ActivityEventItem({ event }: { event: CalendarEvent }) {
     };
 
     return (
-        <li className={`event-card ${event.type}`} key={event.id}>
+        <li className={cn("card-inset", "event-card", event.type)} key={event.id}>
             <span className="event-card-icon" aria-hidden="true">
                 {event.type === "workout" ? (
                     "✓"
