@@ -1,6 +1,6 @@
 import React from "react";
 
-import styles from "./LoginForm.module.css";
+import styles from "./Auth.module.css";
 
 import { Link } from "react-router-dom";
 import { isAxiosError } from "axios";
@@ -46,7 +46,7 @@ function LoginForm({ login }: { login: (username: string, password: string) => P
     return (
         <form className={styles.card} onSubmit={handleSubmit}>
             <h2 className={styles.title}>Login</h2>
-            <p className={styles.meta}>insert creds</p>
+            <p className={styles.meta}>welcome back</p>
 
             <input
                 type="text"
@@ -66,9 +66,11 @@ function LoginForm({ login }: { login: (username: string, password: string) => P
             <button name="Submit" type="submit" disabled={!username || !password}>
                 {isSubmitting ? "Signing in..." : "Sign In"}
             </button>
-            <p ref={errRef} className={errorMessage ? styles.errmsg : styles.offscreen}>
-                {errorMessage}
-            </p>
+            {errorMessage && (
+                <p ref={errRef} className={styles.errmsg}>
+                    {errorMessage}
+                </p>
+            )}
             <small>
                 Don't have an account? <Link to="/signup">Sign Up</Link>
             </small>
