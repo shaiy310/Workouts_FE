@@ -1,16 +1,30 @@
 import styles from "./WorkoutBuilder.module.css";
 import WorkoutSetCard from "./WorkoutSetCard";
-import { createEditorKey } from "./workoutBuilderUtils";
-import type { Exercise, NamedMap, WorkoutSet } from "../../types";
+import {
+    createEditorKey,
+    findBaselineSet,
+} from "./workoutBuilderUtils";
+import type { Exercise, NamedMap, Workout, WorkoutSet } from "../../types";
 import { cn } from "@/lib/utils";
+import ModifiedFieldLabel from "./ModifiedFieldLabel";
 
 interface WorkoutSetListProps {
     sets: WorkoutSet[];
+    baselineWorkout: Workout;
     exercises: NamedMap<Exercise>;
+    isSaving: boolean;
+    hasRemovedSets: boolean;
     onChange: (sets: WorkoutSet[]) => void;
 }
 
-function WorkoutSetList({ sets, exercises, onChange }: WorkoutSetListProps) {
+function WorkoutSetList({
+    sets,
+    baselineWorkout,
+    exercises,
+    isSaving,
+    hasRemovedSets,
+    onChange,
+}: WorkoutSetListProps) {
     function addSet() {
         onChange([...sets, { editorKey: createEditorKey(), num: 3, rest: 60, exercises: [] }]);
     }
@@ -24,13 +38,23 @@ function WorkoutSetList({ sets, exercises, onChange }: WorkoutSetListProps) {
     }
 
     return (
-        <section className={cn("card", styles.wbSection)}>
+        <section
+            className={cn(
+                "card",
+                styles.wbSection,
+                hasRemovedSets && styles.removedChildren,
+            )}
+            aria-label={hasRemovedSets ? "Sets, modified" : undefined}
+        >
             <div className={styles.cardHeader}>
-                <h2>Sets</h2>
+                <h2>
+                    <ModifiedFieldLabel isModified={hasRemovedSets}>Sets</ModifiedFieldLabel>
+                </h2>
                 <button
                     type="button"
                     className={styles.button + " " + styles.buttonSecondary}
                     onClick={addSet}
+                    disabled={isSaving}
                 >
                     Add Set
                 </button>
@@ -41,8 +65,10 @@ function WorkoutSetList({ sets, exercises, onChange }: WorkoutSetListProps) {
                     <WorkoutSetCard
                         key={set.editorKey}
                         set={set}
+                        baselineSet={findBaselineSet(baselineWorkout, set)}
                         index={index}
                         exercises={exercises}
+                        isSaving={isSaving}
                         onChange={(nextSet) => updateSet(index, nextSet)}
                         onRemove={() => removeSet(index)}
                     />

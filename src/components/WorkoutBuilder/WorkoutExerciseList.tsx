@@ -5,16 +5,26 @@ import WorkoutExerciseRow from "./WorkoutExerciseRow";
 import ExercisePicker from "./ExercisePicker";
 import { createEditorKey } from "./workoutBuilderUtils";
 import type { Exercise, ExercisePrescription, NamedMap } from "@/types";
+import type { WorkoutSet } from "../../types";
+import { isExerciseFieldModified } from "./workoutBuilderUtils";
 
 type SelectionTarget = { type: "add" } | { type: "replace"; index: number };
 
 interface WorkoutExerciseListProps {
     exercises: NamedMap<Exercise>;
+    baselineSet?: WorkoutSet;
+    isSaving: boolean;
     selectedExercises: ExercisePrescription[];
     onChange: (exercises: ExercisePrescription[]) => void;
 }
 
-function WorkoutExerciseList({ exercises, selectedExercises, onChange }: WorkoutExerciseListProps) {
+function WorkoutExerciseList({
+    exercises,
+    baselineSet,
+    isSaving,
+    selectedExercises,
+    onChange,
+}: WorkoutExerciseListProps) {
     const sortedExercises = React.useMemo(() => sortObjectsByName(exercises), [exercises]);
     const [selectionTarget, setSelectionTarget] = React.useState<SelectionTarget | null>(null);
 
@@ -56,6 +66,17 @@ function WorkoutExerciseList({ exercises, selectedExercises, onChange }: Workout
                 <WorkoutExerciseRow
                     key={exercise.editorKey}
                     exercise={exercise}
+                    isNameModified={isExerciseFieldModified(
+                        exercise,
+                        baselineSet,
+                        "name",
+                    )}
+                    isRepsModified={isExerciseFieldModified(
+                        exercise,
+                        baselineSet,
+                        "reps",
+                    )}
+                    isSaving={isSaving}
                     onChange={(nextExercise) => updateExercise(index, nextExercise)}
                     onRemove={() => removeExercise(index)}
                     onChangeExercise={() => setSelectionTarget({ type: "replace", index })}
@@ -65,6 +86,7 @@ function WorkoutExerciseList({ exercises, selectedExercises, onChange }: Workout
                 type="button"
                 className={styles.button + " " + styles.buttonSecondary}
                 onClick={() => setSelectionTarget({ type: "add" })}
+                disabled={isSaving}
             >
                 Add exercise
             </button>

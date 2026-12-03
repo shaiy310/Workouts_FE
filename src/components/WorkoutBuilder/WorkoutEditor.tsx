@@ -6,12 +6,18 @@ import WorkoutTable from "../Workouts/WorkoutTable";
 import type { Exercise, NamedMap, Workout, WorkoutSet } from "../../types";
 import { useAppState } from "@/features/app/AppStateProvider";
 import { cn } from "@/lib/utils";
+import {
+    hasRemovedSets,
+    isWorkoutFieldModified,
+} from "./workoutBuilderUtils";
 
 interface WorkoutEditorProps {
     workout: Workout;
+    baselineWorkout: Workout;
     exercises: NamedMap<Exercise>;
     isEditing: boolean;
-    isCreatingNew: boolean;
+    hasChanges: boolean;
+    isSaving: boolean;
     onWorkoutChange: (workout: Workout) => void;
     onDelete: () => void;
     onSave: () => void;
@@ -22,9 +28,11 @@ interface WorkoutEditorProps {
 
 function WorkoutEditor({
     workout,
+    baselineWorkout,
     exercises,
     isEditing,
-    isCreatingNew,
+    hasChanges,
+    isSaving,
     onWorkoutChange,
     onDelete,
     onSave,
@@ -42,100 +50,58 @@ function WorkoutEditor({
         onWorkoutChange({ ...workout, sets });
     }
 
-    const readOnlyButtons = [
-        <button
-            key="edit"
-            type="button"
-            className={styles.button + " " + styles.buttonSecondary}
-            onClick={onEdit}
-        >
-            Edit
-        </button>,
-        <button
-            key="copy"
-            type="button"
-            className={styles.button + " " + styles.buttonSecondary}
-            onClick={onCopy}
-            disabled={!Boolean(workout)}
-        >
-            Copy
-        </button>
-        ,
-        <button
-            key="delete"
-            type="button"
-            className={styles.button + " " + styles.buttonDanger}
-            onClick={onDelete}
-            disabled={!Boolean(workout)}
-        >
-            Delete
-        </button>
-    ];
-
-    const editModeButtons = [
-        <button
-            key="exit"
-            type="button"
-            className={styles.button + " " + styles.buttonSecondary}
-            onClick={onExitEditMode}
-            aria-label="Exit edit mode"
-            title="Exit edit mode"
-        >
-            ×
-        </button>
-        ,
-        <button
-            key="save"
-            type="button"
-            className={styles.button + " " + styles.buttonPrimary}
-            onClick={onSave}
-        >
-            Save
-        </button>
-    ];
-
     return (
         <>
             <section className={styles.content}>
-                <div className={styles.editorActions}>
-                    {isEditing ? (editModeButtons) : (readOnlyButtons)}
-                </div>
-
+                <WorkoutDetailsForm
+                    isEditing={isEditing}
+                    isSaving={isSaving}
+                    hasChanges={hasChanges}
+                    name={workout.name}
+                    description={workout.description}
+                    isNameModified={isWorkoutFieldModified(
+                        workout,
+                        baselineWorkout,
+                        "name",
+                    )}
+                    isDescriptionModified={isWorkoutFieldModified(
+                        workout,
+                        baselineWorkout,
+                        "description",
+                    )}
+                    onFieldChange={updateWorkoutField}
+                    onEdit={onEdit}
+                    onCopy={onCopy}
+                    onDelete={onDelete}
+                    onExitEditMode={onExitEditMode}
+                    onSave={onSave}
+                />
                 {isEditing ? (
-                    <>
-                        <WorkoutDetailsForm
-                            name={workout.name}
-                            description={workout.description}
-                            onFieldChange={updateWorkoutField}
-                        />
+                    <fieldset
+                        className={styles.setsFieldset}
+                        disabled={isSaving}
+                        aria-label="Edit workout sets"
+                    >
                         <WorkoutSetList
                             sets={workout.sets}
+                            baselineWorkout={baselineWorkout}
                             exercises={exercises}
+                            isSaving={isSaving}
+                            hasRemovedSets={hasRemovedSets(workout, baselineWorkout)}
                             onChange={updateSets}
                         />
-                    </>
+                    </fieldset>
                 ) : (
-                    <>
-                        <section className={cn("card", styles.wbSection)}>
-                            <h2>Workout details</h2>
-                            <dl className={styles.readOnlyDetails}>
-                                <dt>Name</dt>
-                                <dd>{workout.name || "No workout selected"}</dd>
-                                <dt>Description</dt>
-                                <dd>{workout.description || "No description"}</dd>
-                            </dl>
-                        </section>
-                        <section className={cn("card", styles.wbSection, styles.readOnlyTable)}>
-                            <h2>Sets</h2>
-                            <WorkoutTable
-                                exercises={exercises}
-                                weights={weights}
-                                day={1}
-                                workout={workout}
-                                readOnly
-                            />
-                        </section>
-                    </>
+                    <section className={cn("card", styles.wbSection, styles.readOnlyTable)}>
+                        <h2>Sets</h2>
+                        <WorkoutTable
+                            exercises={exercises}
+                            weights={weights}
+                            day={1}
+                            workout={workout}
+                            readOnly
+                        />
+                    </section>
                 )}
             </section>
             <WorkoutSummary workout={workout} />

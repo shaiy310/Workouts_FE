@@ -31,6 +31,7 @@ function renderExerciseList(
         rerender(
             <WorkoutExerciseList
                 exercises={exercises}
+                isSaving={false}
                 selectedExercises={currentExercises}
                 onChange={onChange}
             />,
@@ -39,6 +40,7 @@ function renderExerciseList(
     const { rerender } = render(
         <WorkoutExerciseList
             exercises={exercises}
+            isSaving={false}
             selectedExercises={currentExercises}
             onChange={onChange}
         />,

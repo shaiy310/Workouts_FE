@@ -33,7 +33,6 @@ export interface WorkoutSet {
 export interface Workout extends NamedObject {
     workoutId?: EntityId;
     description?: string;
-    emphasis?: string;
     duration?: number;
     notes?: string;
     sets: WorkoutSet[];

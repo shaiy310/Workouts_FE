@@ -87,7 +87,7 @@ function ExercisePicker({
 
     return (
         <div
-            className={styles.exercisePickerOverlay}
+            className="overlay"
             onClick={(event) => {
                 if (event.target === event.currentTarget) onClose();
             }}

@@ -18,7 +18,7 @@ export const tempWorkouts = {
     "Chest & Biceps (P1 Focus)": {
         name: "Chest & Biceps (P1 Focus)",
         duration: 40,
-        emphasis: "Chest Mass & Bicep Peak (Pure Dumbbell & Barbell Separation)",
+        description: "Chest Mass & Bicep Peak (Pure Dumbbell & Barbell Separation)",
         sets: [
             {
                 num: 4,
@@ -63,7 +63,7 @@ export const tempWorkouts = {
     "Shoulders & Triceps (P2 Focus)": {
         name: "Shoulders & Triceps (P2 Focus)",
         duration: 40,
-        emphasis: "Shoulder Width & Triceps Density",
+        description: "Shoulder Width & Triceps Density",
         sets: [
             {
                 num: 4,
@@ -108,7 +108,7 @@ export const tempWorkouts = {
     "Back & Abs (P3 Focus)": {
         name: "Back & Abs (P3 Focus)",
         duration: 40,
-        emphasis: "Lat Width, Mid-Back Thickness & Core Strength",
+        description: "Lat Width, Mid-Back Thickness & Core Strength",
         sets: [
             {
                 num: 4,
@@ -163,7 +163,7 @@ export const tempWorkouts = {
     "Arms Hypertrophy & Chest Touch-up": {
         name: "Arms Hypertrophy & Chest Touch-up",
         duration: 40,
-        emphasis: "P1 Arm Specialization & Finisher Volume",
+        description: "P1 Arm Specialization & Finisher Volume",
         sets: [
             {
                 num: 3,
@@ -211,7 +211,7 @@ export const tempWorkouts = {
     },
     "Instagram day 1": {
         name: "Instagram day 1",
-        emphasis: "Chest & Triceps",
+        description: "Chest & Triceps",
         sets: [
             {
                 num: 3,
@@ -266,7 +266,7 @@ export const tempWorkouts = {
     },
     "Instagram day 2": {
         name: "Instagram day 2",
-        emphasis: "Back & Biceps",
+        description: "Back & Biceps",
         sets: [
             {
                 num: 3,
@@ -313,7 +313,7 @@ export const tempWorkouts = {
     },
     "Instagram day 3": {
         name: "Instagram day 3",
-        emphasis: "Legs",
+        description: "Legs",
         sets: [
             {
                 num: 3,
@@ -392,7 +392,7 @@ export const tempWorkouts = {
     },
     "Instagram day 5": {
         name: "Instagram day 5",
-        emphasis: "Arms",
+        description: "Arms",
         sets: [
             {
                 num: 3,

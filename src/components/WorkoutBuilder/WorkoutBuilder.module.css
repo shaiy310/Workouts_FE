@@ -35,6 +35,11 @@
   cursor: pointer;
 }
 
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
 .buttonPrimary {
   background: var(--surface-action-primary-bg);
   color: var(--surface-action-primary-text-color);
@@ -85,6 +90,60 @@
 }
 
 .editorActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.setsFieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.modifiedMarker {
+  margin-inline-end: 0.2em;
+  color: #eab308;
+  font-weight: 800;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.removedChildren {
+  outline: 2px solid #eab308;
+  outline-offset: 3px;
+}
+
+.confirmationDialog {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: min(28rem, 100%);
+  padding: 1.25rem;
+  border: 1px solid var(--surface-card-border-color);
+  border-radius: 12px;
+  background: var(--surface-card-bg);
+  color: var(--surface-card-text-color);
+  box-shadow: var(--surface-card-shadow);
+}
+
+.confirmationDialog h2,
+.confirmationDialog p {
+  margin: 0;
+}
+
+.confirmationActions {
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
@@ -232,17 +291,6 @@
   overflow-wrap: anywhere;
 }
 
-.exercisePickerOverlay {
-  position: fixed;
-  z-index: 1000;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem;
-  background: rgb(0 0 0 / 55%);
-}
-
 .exercisePicker {
   display: flex;
   flex-direction: column;
@@ -380,10 +428,6 @@
 }
 
 @media (max-width: 600px) {
-  .exercisePickerOverlay {
-    padding: 0.5rem;
-  }
-
   .exercisePicker {
     padding: 1rem;
   }
