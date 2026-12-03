@@ -1,5 +1,5 @@
 import React from "react";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getEvents, getWeightEventSummary } from "../../../src/services/api";
 import { ExerciseLibraryFeature } from "../../../src/features/exercises/ExerciseLibraryFeature";
@@ -16,10 +16,14 @@ vi.mock("../../../src/features/auth/AuthProvider", () => ({
     useAuth: () => ({ auth: { jwt: "test-jwt" } }),
 }));
 
-vi.mock("../../../src/services/api", () => ({
-    getEvents: vi.fn(),
-    getWeightEventSummary: vi.fn(),
-}));
+vi.mock("../../../src/services/api", async (importOriginal) => {
+    const actual = await importOriginal<typeof import("../../../src/services/api")>();
+    return {
+        ...actual,
+        getEvents: vi.fn(),
+        getWeightEventSummary: vi.fn(),
+    };
+});
 
 const firstPage: WeightHistoryPage = {
     items: [{
@@ -88,6 +92,9 @@ describe("ExerciseLibraryFeature", () => {
             { exerciseName: "Squat", eventType: "weight", page: 1, size: 20 },
             expect.any(AbortSignal),
         );
-        expect(screen.getByText("80 kg")).toBeTruthy();
+        const historyItems = within(screen.getByRole("dialog")).getAllByRole("listitem");
+        expect(historyItems).toHaveLength(2);
+        expect(historyItems[1]).toHaveTextContent("70 kg");
+        expect(historyItems[1]).toHaveTextContent("80 kg");
     });
 });

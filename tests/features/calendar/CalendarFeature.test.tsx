@@ -9,15 +9,16 @@ vi.mock("../../../src/features/auth/AuthProvider", () => ({
     useAuth: () => ({ auth: { jwt: "test-jwt" } }),
 }));
 
-vi.mock("../../../src/services/api", () => ({
-    getEvents: vi.fn(),
-}));
+vi.mock("../../../src/services/api", async (importOriginal) => {
+    const actual = await importOriginal<typeof import("../../../src/services/api")>();
+    return { ...actual, getEvents: vi.fn() };
+});
 
 describe("CalendarFeature", () => {
     beforeEach(() => {
         vi.clearAllMocks();
         vi.mocked(getEvents).mockResolvedValue({
-            data: { items: [], totalCount: 0, page: 0, size: 20 },
+            data: { items: [], totalCount: 0, page: 0, size: 50 },
         });
     });
 
@@ -39,7 +40,7 @@ describe("CalendarFeature", () => {
                 start: getLocalDateKey(monthStart),
                 end: getLocalDateKey(nextMonthStart),
                 page: 0,
-                size: 20,
+                size: 50,
             },
             expect.any(AbortSignal),
         );
@@ -56,15 +57,15 @@ describe("CalendarFeature", () => {
         vi.mocked(getEvents)
             .mockResolvedValueOnce({
                 data: {
-                    items: Array.from({ length: 20 }, (_, index) => ({
+                    items: Array.from({ length: 50 }, (_, index) => ({
                         id: `event-${index}`,
                         date: "2026-11-05",
                         type: "workout",
                         workoutName: "Upper body",
                     })),
-                    totalCount: 21,
+                    totalCount: 51,
                     page: 0,
-                    size: 20,
+                    size: 50,
                 },
             })
             .mockResolvedValueOnce({
@@ -75,9 +76,9 @@ describe("CalendarFeature", () => {
                         type: "workout",
                         workoutName: "Upper body",
                     }],
-                    totalCount: 21,
+                    totalCount: 51,
                     page: 1,
-                    size: 20,
+                    size: 50,
                 },
             });
 
@@ -86,7 +87,7 @@ describe("CalendarFeature", () => {
         await waitFor(() => expect(getEvents).toHaveBeenCalledTimes(2));
         expect(getEvents).toHaveBeenLastCalledWith(
             "test-jwt",
-            expect.objectContaining({ page: 1, size: 20 }),
+            expect.objectContaining({ page: 1, size: 50 }),
             expect.any(AbortSignal),
         );
     });

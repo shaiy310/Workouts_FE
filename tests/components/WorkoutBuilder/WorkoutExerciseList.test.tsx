@@ -10,14 +10,14 @@ const exerciseData: NamedMap<Exercise> = {
         id: "exercise-1",
         name: "Bench press",
         equipment: "BARBELL",
-        muscleGroup: "Chest",
+        muscle_group: "Chest",
         imagePath: "/Imgs/Barbell Lying Flat Bench Press.gif",
     },
     "Goblet squat": {
         id: "exercise-2",
         name: "Goblet squat",
         equipment: "DUMBBELL",
-        muscleGroup: "Quadriceps",
+        muscle_group: "Quadriceps",
     },
 };
 
