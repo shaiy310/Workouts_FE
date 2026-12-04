@@ -29,6 +29,13 @@ interface WeightRecord {
     value?: number;
 }
 
+interface Profile {
+    username: string;
+    email: string;
+    firstName: string;
+    lastName: string;
+}
+
 function authConfig(jwt: string) {
     return {
         headers: {
@@ -92,9 +99,14 @@ export const loginUser = (username: string, password: string): Promise<ApiRespon
     return axios.post("/api/public/authenticate", { username, password });
 };
 
-export const getUserProfile = (jwt: string): Promise<ApiResponse<unknown>> => {
+export const getUserProfile = (jwt: string): Promise<ApiResponse<Profile>> => {
     return axios.get("/api/public/user/profile", authConfig(jwt));
 };
+
+export const saveUserProfile = (profileData: Profile, jwt: string): Promise<ApiResponse<Profile>> => {
+    return axios.put("/api/public/user/profile", profileData, authConfig(jwt));
+};
+
 
 export function getResponseMessage(error: unknown): string {
     const responseData =

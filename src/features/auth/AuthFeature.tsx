@@ -8,13 +8,9 @@ export function AuthFeature({ form }: { form: string }) {
     const { auth, login } = useAuth();
 
     if (form === "signup") {
-        return <Signup />;
+        return <Signup/>;
     } else if (form === "login") {
-        return (
-            <section className={!auth ? "overlay" : "center"}>
-                <LoginForm login={login} />
-            </section>
-        );
+        return <LoginForm login={login} customClassName={!auth ? "overlay" : "center"}/>;
     } else {
         return "";
     }

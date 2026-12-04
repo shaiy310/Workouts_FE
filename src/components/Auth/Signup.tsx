@@ -6,6 +6,7 @@ import { createUser } from "../../services/api";
 import { Link, useNavigate } from "react-router-dom";
 import { getResponseMessage } from "../../services/api";
 import FormInput from "./FormInput";
+import { cn } from "@/lib/utils";
 
 const USER_REGEX = /^[A-z][A-z0-9-_]{3,23}$/;
 
@@ -66,7 +67,7 @@ function Signup() {
     }
 
     return (
-        <form className={styles.card} onSubmit={handleSubmit}>
+        <form className={cn("center", styles.card)} onSubmit={handleSubmit}>
             <h2 className={styles.title}>Sign Up</h2>
             <p className={styles.meta}>join us</p>
 

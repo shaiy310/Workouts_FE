@@ -39,6 +39,9 @@ function Menu() {
                 <NavLink to="/login" onClick={closeSidebarOnMobile}>
                     Login
                 </NavLink>
+                <NavLink to="/profile" onClick={closeSidebarOnMobile}>
+                    Profile
+                </NavLink>
                 <NavLink to="/" end onClick={closeSidebarOnMobile}>
                     Workouts
                 </NavLink>

@@ -4,8 +4,9 @@ import styles from "./Auth.module.css";
 
 import { Link } from "react-router-dom";
 import { isAxiosError } from "axios";
+import { cn } from "@/lib/utils";
 
-function LoginForm({ login }: { login: (username: string, password: string) => Promise<void> }) {
+function LoginForm({ login, customClassName} : { login: (username: string, password: string) => Promise<void> , customClassName : string}) {
     const userInput = React.useRef<HTMLInputElement>(null);
     const errRef = React.useRef<HTMLParagraphElement>(null);
     const [username, setUsername] = React.useState("");
@@ -44,7 +45,7 @@ function LoginForm({ login }: { login: (username: string, password: string) => P
     };
 
     return (
-        <form className={styles.card} onSubmit={handleSubmit}>
+        <form className={cn(styles.card, customClassName)} onSubmit={handleSubmit}>
             <h2 className={styles.title}>Login</h2>
             <p className={styles.meta}>welcome back</p>
 
