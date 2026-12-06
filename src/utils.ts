@@ -45,6 +45,6 @@ export function getExerciseImage(
     exercises: Record<string, Exercise>,
     exerciseName: string,
 ): string[] {
-    const image = exercises[exerciseName]?.imagePath;
+    const image = exercises[exerciseName]?.image_path;
     return image ? [image] : [];
 }

@@ -1,17 +1,10 @@
 import React from "react";
 
 import { useAuth } from "./AuthProvider";
-import Signup from "../../components/Auth/Signup";
-import LoginForm from "@/components/Auth/LoginForm";
+import AuthForm from "@/components/Auth/AuthForm";
 
-export function AuthFeature({ form }: { form: string }) {
+export function AuthFeature() {
     const { auth, login } = useAuth();
 
-    if (form === "signup") {
-        return <Signup/>;
-    } else if (form === "login") {
-        return <LoginForm login={login} customClassName={!auth ? "overlay" : "center"}/>;
-    } else {
-        return "";
-    }
+    return <AuthForm />;
 }

@@ -29,24 +29,24 @@ function Menu() {
                     <div className="sidebar-header">
                         <p className="app-eyebrow">YOUR TRAINING SPACE</p>
                         <Link to="/" onClick={closeSidebarOnMobile}>
-                            <h1>Workout Planner</h1>
+                            <h1>Fit1337</h1>
                         </Link>
                     </div>
                     {auth?.username ? `Hello ${auth.username}` : ""}
                 </>
             )}
             <nav className="app-navigation" aria-label="Main navigation">
-                <NavLink to="/login" onClick={closeSidebarOnMobile}>
-                    Login
+                <NavLink to="/auth" onClick={closeSidebarOnMobile}>
+                    Auth
                 </NavLink>
                 <NavLink to="/profile" onClick={closeSidebarOnMobile}>
                     Profile
                 </NavLink>
                 <NavLink to="/" end onClick={closeSidebarOnMobile}>
-                    Workouts
+                    Workout Plan
                 </NavLink>
                 <NavLink to="/builder" end onClick={closeSidebarOnMobile}>
-                    Workout Builder
+                    Workouts
                 </NavLink>
                 <NavLink to="/calendar" onClick={closeSidebarOnMobile}>
                     Calendar

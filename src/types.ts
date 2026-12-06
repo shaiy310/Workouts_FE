@@ -12,7 +12,7 @@ export interface NamedObject {
 export interface Exercise extends NamedObject {
     equipment: string;
     muscle_group?: string;
-    imagePath?: string;
+    image_path?: string;
     weight?: number;
 }
 

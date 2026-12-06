@@ -2,20 +2,40 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 
 :root {
-  --backdrop-start: #2462f6;
-  --backdrop-end: #5999f8;
-  --dark-slate-grey: #335c67;
-  --deep-slate-grey: #1b3238;
+  --backdrop-start: hsl(225, 92%, 55%);
+  --backdrop-end: hsl(215, 92%, 66%);
+  --dark-slate-grey: hsl(230, 35%, 30%);
+  --deep-slate-grey: hsl(230, 35%, 15%);
   --sea-glass: #e3eeee;
-  --honey-bronze: #e09f3e;
+  --honey-bronze: hsl(36, 70%, 55%);
 
-  --backdrop-start: #0d1b36;
-  --backdrop-end: #162d59;
-  --dark-slate-grey: #26464f;
-  --deep-slate-grey: #16282d;
-  --slate-teal-elevated: #335c67;
-  --sea-glass: #e3eeee;
-  --honey-bronze: #e09f3e;
+  --backdrop-start: hsl(220, 60%, 15%);
+  --backdrop-end: hsl(220, 60%, 20%);
+  --dark-slate-grey: hsl(220, 45%, 25%);
+  --deep-slate-grey: hsl(220, 45%, 15%);
+  --slate-teal-elevated: hsl(220, 45%, 30%);
+  --sea-glass: hsl(180, 24%, 91%);
+  --honey-bronze: hsl(35, 65%, 50%);
+
+  --alabaster: hsl(50, 30%, 95%);
+  --porcelain: hsl(45, 50%, 100%);
+  --blue-shadow: hsl(230, 90%, 10%);
+  --blue-background: hsl(230, 90%, 20%);
+  --blue-muted: hsl(230, 85%, 15%);
+  --blue-background-muted: hsl(230, 85%, 20%);
+  --blue-accent: hsl(230, 95%, 25%);
+  --ink: hsl(230, 50%, 10%);
+  --ink-muted: hsl(230, 10%, 35%);
+  --gold-deep: hsl(30, 65%, 40%);
+  --gold-mid: hsl(35, 65%, 50%);
+  --gold-antique: hsl(40, 60%, 40%);
+  --gold-accent: hsl(45, 65%, 55%);
+  --gold-light: hsl(35, 80%, 85%);
+  --champagne: hsl(45, 75%, 85%);
+  --gold-heading-1: hsl(45, 85%, 90%);
+  --gold-heading-2: hsl(45, 70%, 60%);
+  --gold-heading-3: hsl(45, 80%, 85%);
+  --gold-heading-4: hsl(45, 60%, 45%);
 
   --tomato-jam: #cc3e40;
   --deep-crimson: #901317;

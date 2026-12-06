@@ -12,12 +12,11 @@ export function AppRoutes() {
     return (
         <Routes>
             <Route path="/" element={<WorkoutFeature />} />
+            <Route path="/auth" element={<AuthFeature />} />
+            <Route path="/profile" element={<ProfilePage />} />
             <Route path="/builder" element={<WorkoutBuilderFeature />} />
             <Route path="/calendar" element={<CalendarFeature />} />
             <Route path="/exercises" element={<ExerciseLibraryFeature />} />
-            <Route path="/signup" element={<AuthFeature form="signup" />} />
-            <Route path="/login" element={<AuthFeature form="login" />} />
-            <Route path="/profile" element={<ProfilePage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
     );

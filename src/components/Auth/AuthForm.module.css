@@ -1,0 +1,600 @@
+.authForm {
+  --white: white;
+  --ease-spring: cubic-bezier(0.77, 0, 0.175, 1);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  overflow-x: hidden;
+}
+
+.authForm,
+.authForm * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.formBorder {
+  position: relative;
+  width: 100%;
+  max-width: 840px;
+  padding: 1.5px;
+  border-radius: 22px;
+  background: linear-gradient(
+    125deg,
+    hsl(from var(--champagne) h s l / 85%) 0%,
+    hsl(from var(--gold-antique) h s l / 55%) 36%,
+    hsl(from var(--blue-muted) h s l / 28%) 68%,
+    hsl(from var(--champagne) h s l / 78%) 100%
+  );
+  box-shadow:
+    0 28px 64px -20px hsl(from var(--blue-shadow) h s l / 28%),
+    0 10px 28px -12px hsl(from var(--gold-antique) h s l / 16%);
+}
+
+.authCard {
+  position: relative;
+  width: 100%;
+  height: 510px;
+  background: var(--porcelain);
+  border-radius: 20.5px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Diagonal curtains: reversed transition-delay sequences cover-then-reveal */
+.curvedShape {
+  position: absolute;
+  right: -10px;
+  top: -10px;
+  width: 920px;
+  height: 640px;
+  background:
+    radial-gradient(circle at 30% 25%, hsl(from var(--champagne) h s l / 8%), transparent 60%),
+    linear-gradient(
+      135deg,
+      var(--blue-background) 0%,
+      var(--blue-muted) 56%,
+      var(--blue-background-muted) 100%
+    );
+  border-bottom: 1.5px solid var(--gold-light);
+  box-shadow: 0 4px 18px hsl(from var(--gold-antique) h s l / 32%);
+  transform-origin: bottom right;
+  transform: rotate(10deg) skewY(40deg);
+  transition: transform 0.95s var(--ease-spring);
+  transition-delay: 0.52s;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.authCard.active .curvedShape {
+  transform: rotate(0deg) skewY(0deg);
+  transition-delay: 0.16s;
+}
+
+.curvedShape2 {
+  position: absolute;
+  left: 205px;
+  top: 100%;
+  width: 920px;
+  height: 700px;
+  background: var(--porcelain);
+  border-top: 1.5px solid transparent;
+  box-shadow: 0 -4px 18px transparent;
+  transform-origin: bottom left;
+  transform: rotate(0deg) skewY(0deg);
+  transition:
+    transform 0.95s var(--ease-spring),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+  transition-delay: 0.14s;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.authCard.active .curvedShape2 {
+  border-top-color: var(--gold-light);
+  box-shadow: 0 -4px 18px hsl(from var(--gold-antique) h s l / 28%);
+  transform: rotate(-11deg) skewY(-41deg);
+  transition-delay: 0.5s;
+}
+
+.formBox {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 5;
+}
+
+.formBox.login {
+  left: 0;
+  padding: 0 54px 0 46px;
+}
+
+.formBox.register {
+  right: 0;
+  padding: 0 46px 0 58px;
+  pointer-events: none;
+}
+
+.authCard.active .formBox.login {
+  pointer-events: none;
+}
+
+.authCard.active .formBox.register {
+  pointer-events: auto;
+}
+
+/* --D / --S offsets (0–6 exit, 17–23 enter) wait for the curtain sweep before entering */
+.formBox.login .anim {
+  transform: translateX(0);
+  opacity: 1;
+  filter: blur(0);
+  transition:
+    transform 0.58s var(--ease-spring),
+    opacity 0.58s ease,
+    filter 0.58s ease;
+  transition-delay: calc(0.055s * var(--S));
+}
+
+.authCard.active .formBox.login .anim {
+  transform: translateX(-115%);
+  opacity: 0;
+  filter: blur(8px);
+  transition-delay: calc(0.045s * var(--D));
+}
+
+.formBox.register .anim {
+  transform: translateX(115%);
+  opacity: 0;
+  filter: blur(8px);
+  transition:
+    transform 0.58s var(--ease-spring),
+    opacity 0.58s ease,
+    filter 0.58s ease;
+  transition-delay: calc(0.045s * var(--S));
+}
+
+.authCard.active .formBox.register .anim {
+  transform: translateX(0);
+  opacity: 1;
+  filter: blur(0);
+  transition-delay: calc(0.055s * var(--D));
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--blue-accent);
+  margin-bottom: 6px;
+}
+
+.formTitle {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--blue-background);
+  margin-bottom: 22px;
+}
+
+.inputBox {
+  position: relative;
+  width: 100%;
+  height: 50px;
+  margin-top: 18px;
+}
+
+.inputBox input {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  border-bottom: 1.5px solid hsl(from var(--blue-muted) h s l / 24%);
+  padding: 14px 36px 4px 0;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: border-color 0.35s ease;
+}
+
+/* Uses :not(:placeholder-shown) with placeholder=" " so invalid text keeps label floated */
+.inputBox input:focus,
+.inputBox input:not(:placeholder-shown) {
+  border-bottom-color: var(--blue-accent);
+}
+
+.inputBox label {
+  position: absolute;
+  top: 54%;
+  left: 0;
+  transform: translateY(-50%);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  pointer-events: none;
+  transition:
+    top 0.3s ease,
+    font-size 0.3s ease,
+    color 0.3s ease;
+}
+
+.inputBox label .valid {
+  color: limegreen;
+  margin-left: 0.25rem;
+}
+
+.inputBox label .invalid {
+  color: red;
+  margin-left: 0.25rem;
+}
+
+.inputBox input:focus ~ label,
+.inputBox input:not(:placeholder-shown) ~ label {
+  top: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--blue-accent);
+}
+
+.inputIcon {
+  position: absolute;
+  right: 2px;
+  top: 56%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--ink-muted);
+  transition: color 0.3s ease;
+  pointer-events: none;
+}
+
+.inputBox input:focus ~ .inputIcon,
+.inputBox input:not(:placeholder-shown) ~ .inputIcon {
+  color: var(--blue-accent);
+}
+
+.togglePW {
+  position: absolute;
+  right: 0;
+  top: 56%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 4px;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.25s ease;
+}
+
+.togglePW:hover {
+  color: var(--blue-accent);
+}
+
+.togglePW:focus-visible,
+.switchBtn:focus-visible,
+.submitBtn:focus-visible {
+  outline: 2px solid var(--gold-mid);
+  outline-offset: 2px;
+}
+
+.submitBtn {
+  position: relative;
+  width: 100%;
+  height: 46px;
+  margin-top: 26px;
+  border: 1px solid hsl(from var(--gold-accent) h s l / 55%);
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    var(--blue-background) 0%,
+    var(--blue-muted) 58%,
+    var(--blue-background-muted) 100%
+  );
+  color: var(--gold-light);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 10px 24px -10px hsl(from var(--blue-shadow) h s l / 55%);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.submitBtn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    hsl(from var(--champagne) h s l / 24%) 50%,
+    transparent 80%
+  );
+  transform: translateX(-100%);
+  transition: transform 0.65s ease;
+}
+
+.submitBtn:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold-light);
+  box-shadow:
+    0 14px 28px -10px hsl(from var(--blue-shadow) h s l / 65%),
+    0 0 16px hsl(from var(--gold-accent) h s l / 28%);
+}
+
+.submitBtn:hover::before {
+  transform: translateX(100%);
+}
+
+.submitBtn:active {
+  transform: translateY(0);
+}
+
+.switchRow {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.switchBtn {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  margin-left: 4px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--blue-accent);
+  cursor: pointer;
+  border-bottom: 1.5px solid transparent;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.switchBtn:hover {
+  color: var(--gold-deep);
+  border-bottom-color: var(--gold-mid);
+}
+
+.infoContent {
+  position: absolute;
+  top: 0;
+  width: 45%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.infoContent.login {
+  right: 0;
+  text-align: right;
+  align-items: flex-end;
+  padding: 0 42px 92px 88px;
+}
+
+.infoContent.register {
+  left: 0;
+  text-align: left;
+  align-items: flex-start;
+  padding: 0 88px 92px 42px;
+}
+
+.goldBadge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid hsl(from var(--champagne) h s l / 38%);
+  background: hsl(from var(--champagne) h s l / 8%);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 14px;
+}
+
+.goldHeading {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  background: linear-gradient(
+    135deg,
+    var(--gold-heading-1) 0%,
+    var(--gold-heading-2) 45%,
+    var(--gold-heading-3) 70%,
+    var(--gold-heading-4) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 14px;
+}
+
+.goldHeading em {
+  font-style: italic;
+  font-weight: 600;
+}
+
+.infoCopy {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: hsl(from var(--alabaster) h s l / 88%);
+  max-width: 215px;
+}
+
+.infoContent.login .anim {
+  transform: translateX(0);
+  opacity: 1;
+  filter: blur(0);
+  transition:
+    transform 0.58s var(--ease-spring),
+    opacity 0.58s ease,
+    filter 0.58s ease;
+  transition-delay: calc(0.055s * var(--S));
+}
+
+.authCard.active .infoContent.login .anim {
+  transform: translateX(115%);
+  opacity: 0;
+  filter: blur(8px);
+  transition-delay: calc(0.045s * var(--D));
+}
+
+.infoContent.register .anim {
+  transform: translateX(-115%);
+  opacity: 0;
+  filter: blur(8px);
+  transition:
+    transform 0.58s var(--ease-spring),
+    opacity 0.58s ease,
+    filter 0.58s ease;
+  transition-delay: calc(0.045s * var(--S));
+}
+
+.authCard.active .infoContent.register .anim {
+  transform: translateX(0);
+  opacity: 1;
+  filter: blur(0);
+  transition-delay: calc(0.055s * var(--D));
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--blue-background), var(--blue-muted));
+  border: 1px solid hsl(from var(--gold-accent) h s l / 55%);
+  color: var(--alabaster);
+  font-size: 13.5px;
+  font-weight: 500;
+  box-shadow: 0 16px 36px -12px hsl(from var(--blue-shadow) h s l / 55%);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s var(--ease-spring);
+  z-index: 30;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.toastDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-light);
+  box-shadow: 0 0 10px var(--gold-mid);
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .authCard {
+    height: auto;
+    min-height: 490px;
+  }
+
+  .curvedShape,
+  .curvedShape2,
+  .infoContent {
+    display: none;
+  }
+
+  .formBox {
+    width: 100%;
+    padding: 40px 28px 34px !important;
+  }
+
+  /* Active panel becomes position: relative so card height adapts on mobile */
+  .formBox.login {
+    position: relative;
+    height: auto;
+  }
+
+  .authCard.active .formBox.login {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+  }
+
+  .formBox.register {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+  }
+
+  .authCard.active .formBox.register {
+    position: relative;
+    height: auto;
+    visibility: visible;
+  }
+
+  .formBox.login::before,
+  .formBox.register::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(
+      90deg,
+      var(--blue-background),
+      var(--blue-background-muted),
+      var(--gold-mid)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curvedShape,
+  .curvedShape2,
+  .formBox .anim,
+  .infoContent .anim,
+  .submitBtn,
+  .submitBtn::before,
+  .toast {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
