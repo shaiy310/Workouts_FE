@@ -265,6 +265,31 @@
   pointer-events: none;
 }
 
+.instructions {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  width: max-content;
+  max-width: 100%;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.5rem;
+  background: var(--blue-background);
+  box-shadow: 0 4px 12px hsl(from var(--blue-shadow) h s l / 24%);
+  color: var(--porcelain);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.instructions > svg {
+  flex: 0 0 auto;
+  margin-top: 0.05rem;
+}
+
 .inputBox input:focus ~ .inputIcon,
 .inputBox input:not(:placeholder-shown) ~ .inputIcon {
   color: var(--blue-accent);

@@ -1,10 +1,11 @@
 import React from "react";
-import { getUserProfile, loginUser } from "../../services/api";
+import { createUser, getUserProfile, loginUser } from "../../services/api";
 import { useNavigate } from "react-router-dom";
 import type { Auth } from "../../types";
 
 interface AuthContextValue {
     auth: Auth | null;
+    register: (username: string, password: string) => Promise<void>;
     login: (username: string, password: string) => Promise<void>;
     logout: () => void;
 }
@@ -90,7 +91,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         };
     }, []);
 
-    const doLogin = React.useCallback(
+    const register = React.useCallback(
+        async (username: string, password: string): Promise<void> => {
+            const res = await createUser(username, password);
+            const res2 = await login(username, password);
+        },
+        [],
+    );
+
+    const login = React.useCallback(
         async (username: string, password: string): Promise<void> => {
             authValidationVersion.current += 1;
             const res = await loginUser(username, password);
@@ -110,7 +119,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setAuth(null);
     }, []);
 
-    const value: AuthContextValue = { auth, login: doLogin, logout };
+    const value: AuthContextValue = { auth, register, login, logout };
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
